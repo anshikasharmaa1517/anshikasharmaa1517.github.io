@@ -160,7 +160,7 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 .tl p { grid-column: 1 / -1; grid-row: 3; color: var(--muted); font-size: 13.5px; margin-top: 6px; }
 
 /* college countdown */
-.grad { margin-top: 8px; padding: 16px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+.college { padding: 20px 24px; }
 .grad-top { display: flex; justify-content: space-between; align-items: baseline; }
 .grad-top b { font-weight: 500; font-size: 15px; }
 .grad-top span { font: 11.5px var(--mono); color: var(--faint); }

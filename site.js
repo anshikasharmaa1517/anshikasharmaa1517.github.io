@@ -42,7 +42,8 @@
       '<div><b>' + esc(w.company) + '</b><div class="role">' + esc(w.role) + '</div></div>' +
       (w.url ? '<span class="go">↗</span>' : '') + '<p>' + esc(w.desc) + '</p>';
     return w.url ? '<a class="tl" href="' + w.url + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="tl">' + inner + '</div>';
-  }).join("") + gradHTML());
+  }).join(""));
+  html("college", gradHTML());
 
   function gradHTML() {
     var g = S.graduation; if (!g) return "";
@@ -54,8 +55,8 @@
       : (months >= 12 && months < 14 ? "1 year" : months >= 14 ? Math.round(months / 12) + " years"
       : months + " month" + (months > 1 ? "s" : "")) + " left" + where;
     var when = Math.round(pct) + "%";
-    return '<div class="grad"><div class="grad-top"><b>' + left + '</b><span>' + when + '</span></div>' +
-      '<div class="bar"><i style="--p:' + pct.toFixed(1) + '%"></i></div></div>';
+    return '<div class="grad-top"><b>' + left + '</b><span>' + when + '</span></div>' +
+      '<div class="bar"><i style="--p:' + pct.toFixed(1) + '%"></i></div>';
   }
 
   /* ---------- projects page ---------- */
