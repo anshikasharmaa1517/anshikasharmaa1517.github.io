@@ -4,7 +4,6 @@
    ========================================================= */
 window.SITE = {
   name: "Anshika Sharma",
-  tagline: "Building reliable systems with a touch of AI.",
   bio: "Software engineer working across backend systems, applied AI and open source. Previously at HackerRank, Google Summer of Code and IIT Kharagpur.",
   email: "anshikasharmaa1517@gmail.com",
   city: "India",

@@ -146,8 +146,7 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 .localtime { margin-left: auto; font: 12px var(--mono); color: var(--faint); white-space: nowrap; }
 .localtime #time { color: var(--muted); }
 .hello { font-size: 26px; font-weight: 500; letter-spacing: -.03em; line-height: 1.2; margin-top: 14px; }
-.intro .tag { font-size: 15px; margin-top: 6px; }
-.intro .bio { font-size: 13.5px; color: var(--muted); max-width: 680px; margin-top: 4px; }
+.intro .bio { font-size: 14px; color: var(--muted); max-width: 680px; margin-top: 8px; }
 
 /* ---------- home: experience ---------- */
 .tl { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
