@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Source · Anshika Sharma</title>
+  <meta name="description" content="Anshika Sharma's merged open-source pull requests, pulled live from GitHub." />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="opensource">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+
+    <header class="head">
+      <h1>Open source.</h1>
+      <p>Pull requests I've had merged into other people's projects, pulled live from GitHub.</p>
+      <div class="oss-stats" id="ossStats"></div>
+    </header>
+
+    <div class="plist" id="oss"><p class="oss-note">Loading from GitHub…</p></div>
+
+    <footer><span>© <span id="yr"></span> <span data-name></span></span><a href="index.html">← Back home</a></footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

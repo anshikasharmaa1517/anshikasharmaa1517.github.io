@@ -40,14 +40,12 @@ window.SITE = {
       tags: ["LLMs", "Sarvam", "WhatsApp"] },
     { name: "Connections", url: "https://know-your-connection-1.onrender.com/",
       desc: "Planner and scorer AI agents rank your LinkedIn network against a goal using multi-hop graph queries, each with a cited reason. Configurable LLM layer with auto-failover.",
-      tags: ["React", "TypeScript", "FastAPI", "FalkorDB"] },
-    { name: "TraceRoot AI (YC S25)", type: "oss", logo: "traceroot.ai", url: "https://github.com/traceroot-ai/traceroot/pulls/anshikasharmaa1517",
-      desc: "Fixed LLM cost tracking for DeepSeek and Gemini, fixed double-counted LangChain token usage in the SDK, and enabled tracing for Gemini Live sessions.",
-      tags: ["Python", "LLM observability"] },
-    { name: "Cal.com", type: "oss", logo: "cal.com", url: "https://github.com/calcom/cal.com/pulls?q=is%3Apr+author%3Aanshikasharmaa1517",
-      desc: "Removed 800+ lines of dead SMS workflow strings across 38 locale files and unused env vars, in 4 merged PRs.",
-      tags: ["TypeScript"] }
+      tags: ["React", "TypeScript", "FastAPI", "FalkorDB"] }
   ],
+
+  // Open Source page: merged PRs to other people's repos are fetched live from GitHub.
+  // Add "owner/repo" to exclude to hide a repo.
+  opensource: { username: "anshikasharmaa1517", exclude: [] },
 
   /* YouTube updates by itself: a GitHub Action refreshes latest.json every 3 hours */
   youtube: {

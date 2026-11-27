@@ -72,7 +72,8 @@ html.theming::view-transition-new(root) { z-index: 2; animation: theme-reveal .7
 @keyframes wave { 15%, 45% { transform: rotate(14deg); } 30%, 60% { transform: rotate(-8deg); } 75% { transform: rotate(0); } }
 .brand-short { display: none; }
 .tabs { display: flex; gap: 2px; }
-.tab { position: relative; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; color: var(--muted); transition: color .25s; }
+.tab { position: relative; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; color: var(--muted); transition: color .25s; white-space: nowrap; }
+.t-short { display: none; }
 .tab:hover, .tab.active { color: var(--fg); }
 .tab .ind {
   position: absolute; inset: 0; z-index: -1; border-radius: 999px;
@@ -161,8 +162,6 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 /* organisation logos (each site's own icon) */
 .logos { width: 34px; flex: none; margin-top: 2px; }
 .logo { display: block; width: 34px; height: 34px; border-radius: 9px; background: #fff; border: 1px solid var(--line); object-fit: contain; padding: 4px; flex: none; }
-.pbody h3 { display: flex; align-items: center; gap: 10px; }
-.pbody h3 .logo { width: 26px; height: 26px; border-radius: 7px; padding: 3px; }
 
 /* college countdown */
 .college { padding: 20px 24px; }
@@ -181,7 +180,7 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 .contact .label { color: var(--muted); }
 .contact-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-top: 28px; }
 .contact h2 { font-size: 30px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
-.contact .mail { font: 13px var(--mono); opacity: .6; margin-top: 8px; }
+.contact .mail { font: 13px var(--mono); opacity: .6; margin-top: 8px; overflow-wrap: anywhere; }
 .elsewhere { display: flex; gap: 8px; flex-wrap: wrap; }
 .elsewhere a { font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(127,127,127,.35); transition: background .25s, color .25s; }
 .elsewhere a:hover { background: var(--card); color: var(--fg); }
@@ -193,19 +192,40 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 
 /* ---------- projects ---------- */
 .plist { padding: 0 6px; }
-.psec { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.psec ~ .psec { margin-top: 52px; }
+.plist { border-top: 1px solid var(--line); }
 .pitem {
   display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: start;
   padding: 28px 0; border-bottom: 1px solid var(--line);
   opacity: 0; transform: translateY(10px); animation: rise .8s var(--ease) forwards;
 }
 .pnum { font: 12px var(--mono); color: var(--faint); padding-top: 5px; }
-.pbody h3 { font-size: 20px; font-weight: 500; letter-spacing: -.02em; transition: color .25s; }
+.pbody { min-width: 0; }
+.pbody h3 { font-size: 20px; font-weight: 500; letter-spacing: -.02em; transition: color .25s; overflow-wrap: anywhere; }
 .pbody p { color: var(--muted); font-size: 14.5px; margin-top: 6px; max-width: 560px; }
 .pbody .chips { margin-top: 12px; }
 .pitem .go { margin-top: 2px; }
 .pitem:hover h3 { color: var(--accent); }
+
+a.inline { color: var(--fg); border-bottom: 1px solid var(--faint); transition: border-color .2s; }
+a.inline:hover { border-color: var(--fg); }
+
+/* ---------- open source (live from GitHub) ---------- */
+.oss-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.oss-stats span { font: 12px var(--mono); color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+.oss-stats b { color: var(--fg); font-weight: 500; }
+.oss-repo { grid-template-columns: 34px 1fr auto; }
+.oss-repo .logo { margin-top: 2px; }
+.oss-repo h3 a:hover { color: var(--accent); }
+.owner { color: var(--muted); font-weight: 400; }
+.pr-count { font: 12px var(--mono); color: var(--faint); padding-top: 6px; white-space: nowrap; }
+.prs { list-style: none; margin-top: 12px; display: grid; gap: 2px; }
+.prs a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px dashed var(--line); font-size: 14px; }
+.prs li:first-child a { border-top: 0; }
+.pr-title { transition: color .2s; overflow-wrap: anywhere; }
+.prs a:hover .pr-title { color: var(--accent); }
+.pr-meta { font: 11.5px var(--mono); color: var(--faint); white-space: nowrap; }
+.oss-note { color: var(--muted); padding: 28px 0; }
+.oss-note a { color: var(--fg); border-bottom: 1px solid var(--faint); }
 
 /* ---------- updates ---------- */
 .yt { padding: 14px; }
@@ -244,16 +264,34 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 footer { margin-top: 26px; display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--faint); padding: 0 6px; }
 
 /* ---------- small screens ---------- */
+/* nav shrinks in steps so it always fits on one line */
+@media (max-width: 720px) {
+  .brand-full { display: none; }
+  .brand-short { display: inline; }
+}
+@media (max-width: 480px) {
+  .brand { display: none; }
+  .t-full { display: none; }
+  .t-short { display: inline; }
+  .tabs { gap: 0; }
+  .tab { padding: 7px 10px; font-size: 13px; }
+  .elsewhere a { padding: 6px 12px; }
+}
+@media (max-width: 360px) {
+  .nav { padding: 6px; }
+  .tab { padding: 7px 8px; font-size: 12.5px; }
+  .wrap { padding-left: 14px; padding-right: 14px; }
+}
 @media (max-width: 600px) {
   .grid.two { grid-template-columns: 1fr; }
   .head h1 { font-size: 40px; }
-  .brand-full { display: none; }
-  .brand-short { display: inline; }
-  .tab { padding: 7px 10px; font-size: 13px; }
   .intro-head { flex-wrap: wrap; }
   .localtime { margin-left: 0; width: 100%; }
   .pitem { grid-template-columns: 1fr auto; }
   .pnum { display: none; }
+  .oss-repo { grid-template-columns: 34px 1fr; }
+  .pr-count { display: none; }
+  .prs a { flex-direction: column; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .head, .pitem { animation: none; opacity: 1; transform: none; }

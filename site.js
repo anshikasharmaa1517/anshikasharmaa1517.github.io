@@ -12,12 +12,13 @@
 
   /* ---------- nav ---------- */
   var page = document.body.dataset.page;
-  var tabs = [["home", "Home", "index.html"], ["projects", "Projects", "projects.html"], ["updates", "Updates", "updates.html"]];
+  var tabs = [["home", "Home", "index.html"], ["projects", "Projects", "projects.html"], ["opensource", "Open Source", "opensource.html", "OSS"], ["updates", "Updates", "updates.html"]];
   html("nav",
     '<a class="brand" href="index.html"><span class="wave">👋</span><span class="brand-full">Hey, ' + esc(S.name.split(" ")[0]) + ' this side</span><span class="brand-short">Hey!</span></a>' +
     '<div class="tabs">' + tabs.map(function (t) {
       var on = t[0] === page;
-      return '<a class="tab' + (on ? ' active' : '') + '" href="' + t[2] + '"' + (on ? ' aria-current="page"' : '') + '>' + (on ? '<span class="ind"></span>' : '') + t[1] + '</a>';
+      return '<a class="tab' + (on ? ' active' : '') + '" href="' + t[2] + '"' + (on ? ' aria-current="page"' : '') + '>' + (on ? '<span class="ind"></span>' : '') +
+        (t[3] ? '<span class="t-full">' + t[1] + '</span><span class="t-short">' + t[3] + '</span>' : t[1]) + '</a>';
     }).join("") + '</div>' +
     '<button class="iconbtn" data-theme-toggle aria-label="Toggle theme">' + ICON.sun + ICON.moon + '</button>');
 
@@ -65,19 +66,76 @@
   }
 
   /* ---------- projects page ---------- */
-  var n = 0;
-  var pitem = function (p, i) {
-    return '<a class="pitem" href="' + p.url + '" target="_blank" rel="noopener" style="animation-delay:' + (80 + n++ * 70) + 'ms">' +
+  html("projectGrid", S.projects.map(function (p, i) {
+    return '<a class="pitem" href="' + p.url + '" target="_blank" rel="noopener" style="animation-delay:' + (80 + i * 70) + 'ms">' +
       '<span class="pnum">' + String(i + 1).padStart(2, "0") + '</span>' +
-      '<div class="pbody"><h3>' + logo(p.logo) + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
+      '<div class="pbody"><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
       '<div class="chips">' + chips(p.tags) + '</div></div>' +
       '<span class="go">↗</span></a>';
-  };
-  var built = S.projects.filter(function (p) { return p.type !== "oss"; });
-  var oss = S.projects.filter(function (p) { return p.type === "oss"; });
-  html("projectGrid",
-    (built.length ? '<h2 class="psec">Built</h2>' + built.map(pitem).join("") : "") +
-    (oss.length ? '<h2 class="psec">Open-source contributions</h2>' + oss.map(pitem).join("") : ""));
+  }).join(""));
+
+  /* ---------- open source page: merged PRs, live from GitHub ---------- */
+  var ossEl = $("oss");
+  if (ossEl) {
+    var cfg = S.opensource, KEY = "oss-cache-v1", FRESH = 10 * 60 * 1000;
+    var fmt = function (d) { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
+
+    var draw = function (data, stale) {
+      $("ossStats").innerHTML = '<span><b>' + data.total + '</b> merged PRs</span><span><b>' + data.repos.length + '</b> projects</span>' +
+        '<span>' + (stale ? "saved copy" : "live from GitHub") + '</span>';
+      ossEl.innerHTML = data.repos.map(function (r, i) {
+        return '<div class="pitem oss-repo" style="animation-delay:' + (80 + i * 70) + 'ms">' +
+          '<img class="logo" src="' + r.avatar + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
+          '<div class="pbody"><h3><a href="' + r.url + '" target="_blank" rel="noopener"><span class="owner">' + esc(r.owner) + '/</span>' + esc(r.name) + '</a></h3>' +
+          (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') +
+          '<ul class="prs">' + r.prs.map(function (pr) {
+            return '<li><a href="' + pr.url + '" target="_blank" rel="noopener"><span class="pr-title">' + esc(pr.title) + '</span>' +
+              '<span class="pr-meta">#' + pr.num + ' · ' + fmt(pr.merged) + '</span></a></li>';
+          }).join("") + '</ul></div>' +
+          '<span class="pr-count">' + r.prs.length + ' PR' + (r.prs.length > 1 ? "s" : "") + '</span></div>';
+      }).join("");
+    };
+
+    var fail = function () {
+      var old = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (old) return draw(old.data, true);
+      ossEl.innerHTML = '<p class="oss-note">Couldn\'t reach GitHub right now. <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3A' + cfg.username + '" target="_blank" rel="noopener">See my merged PRs on GitHub ↗</a></p>';
+    };
+
+    var load = function () {
+      var q = "author:" + cfg.username + " type:pr is:merged -user:" + cfg.username;
+      fetch("https://api.github.com/search/issues?per_page=100&sort=created&order=desc&q=" + encodeURIComponent(q))
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (res) {
+          var byRepo = {};
+          res.items.forEach(function (it) {
+            var full = it.repository_url.split("/repos/")[1];
+            if ((cfg.exclude || []).indexOf(full) !== -1) return;
+            (byRepo[full] = byRepo[full] || []).push({
+              title: it.title.replace(/\s*\(#\d+\)\s*$/, ""), num: it.number, url: it.html_url,
+              merged: (it.pull_request && it.pull_request.merged_at) || it.closed_at
+            });
+          });
+          var names = Object.keys(byRepo);
+          return Promise.all(names.map(function (full) {
+            return fetch("https://api.github.com/repos/" + full).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+          })).then(function (infos) {
+            var repos = names.map(function (full, i) {
+              var prs = byRepo[full].sort(function (a, b) { return new Date(b.merged) - new Date(a.merged); });
+              return { owner: full.split("/")[0], name: full.split("/")[1], url: "https://github.com/" + full,
+                desc: infos[i].description || "", avatar: "https://github.com/" + full.split("/")[0] + ".png?size=80", prs: prs };
+            }).sort(function (a, b) { return new Date(b.prs[0].merged) - new Date(a.prs[0].merged); });
+            var data = { total: repos.reduce(function (n, r) { return n + r.prs.length; }, 0), repos: repos };
+            localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data: data }));
+            draw(data, false);
+          });
+        })
+        .catch(fail);
+    };
+
+    var cached = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (cached && Date.now() - cached.at < FRESH) draw(cached.data, false); else load();
+  }
 
   /* ---------- updates page ---------- */
   // latest.json is refreshed automatically by the "Update latest video" GitHub Action
