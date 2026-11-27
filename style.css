@@ -40,6 +40,20 @@ button { font: inherit; color: inherit; }
 ::view-transition-old(root) { animation: vt-out .22s ease both; }
 ::view-transition-new(root) { animation: vt-in .45s var(--ease) both; }
 ::view-transition-group(tab) { animation-duration: .45s; animation-timing-function: var(--ease); }
+/* theme switch: circular reveal from the toggle button (overrides the page fade) */
+html.theming .nav, html.theming .tab .ind { view-transition-name: none; }
+html.theming, html.theming * { transition: none !important; }
+html.theming::view-transition-old(root) { animation: none; z-index: 1; }
+html.theming::view-transition-new(root) {
+  z-index: 2; mix-blend-mode: normal;
+  animation: theme-reveal .7s cubic-bezier(.65, 0, .35, 1) both;
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--cx) var(--cy)); }
+  to   { clip-path: circle(var(--cr) at var(--cx) var(--cy)); }
+}
+.iconbtn.spin svg { animation: icon-spin .7s cubic-bezier(.5, 1.6, .4, 1); }
+@keyframes icon-spin { from { transform: rotate(-120deg) scale(.4); opacity: 0; } }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
 
@@ -287,7 +301,6 @@ a.card:hover .go, a:hover > .go { transform: rotate(45deg); background: var(--fg
 }
 .pnum { font: 12px var(--mono); color: var(--faint); padding-top: 5px; }
 .pbody h3 { font-size: 20px; font-weight: 500; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; transition: color .25s; }
-.pdot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
 .pbody p { color: var(--muted); font-size: 14.5px; margin-top: 6px; max-width: 560px; }
 .pbody .chips { margin-top: 12px; }
 .pitem .go { margin-top: 2px; }

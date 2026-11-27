@@ -67,7 +67,7 @@
   var pitem = function (p, i) {
     return '<a class="pitem" href="' + p.url + '" target="_blank" rel="noopener" style="--c:' + p.color + ';animation-delay:' + (80 + n++ * 70) + 'ms">' +
       '<span class="pnum">' + String(i + 1).padStart(2, "0") + '</span>' +
-      '<div class="pbody"><h3>' + esc(p.name) + '<i class="pdot"></i></h3><p>' + esc(p.long) + '</p>' +
+      '<div class="pbody"><h3>' + esc(p.name) + '</h3><p>' + esc(p.long) + '</p>' +
       '<div class="chips">' + chips(p.tags) + '</div></div>' +
       '<span class="go">↗</span></a>';
   };
@@ -122,10 +122,25 @@
     });
   });
 
+  /* theme switch: the new theme grows out of the toggle button as a circle */
   document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
     b.addEventListener("click", function () {
-      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-      localStorage.setItem("theme", root.dataset.theme);
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      var apply = function () { root.dataset.theme = next; localStorage.setItem("theme", next); };
+      b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
+
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reduce) { apply(); return; }
+
+      var r = b.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.style.setProperty("--cx", x + "px");
+      root.style.setProperty("--cy", y + "px");
+      root.style.setProperty("--cr", radius + "px");
+      root.classList.add("theming");
+      var t = document.startViewTransition(apply);
+      t.finished.finally(function () { root.classList.remove("theming"); });
     });
   });
 
