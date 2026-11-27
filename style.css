@@ -175,8 +175,6 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 /* ---------- home: contact ---------- */
 .contact { background: var(--fg); color: var(--card); cursor: pointer; }
 .contact .label { color: var(--muted); }
-.contact .go { border-color: rgba(127,127,127,.35); color: inherit; }
-.contact:hover .go { transform: rotate(45deg); background: var(--card); color: var(--fg); }
 .contact-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-top: 28px; }
 .contact h2 { font-size: 30px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
 .contact .mail { font: 13px var(--mono); opacity: .6; margin-top: 8px; }
