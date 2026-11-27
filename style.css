@@ -206,9 +206,6 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 .pitem .go { margin-top: 2px; }
 .pitem:hover h3 { color: var(--accent); }
 
-a.inline { color: var(--fg); border-bottom: 1px solid var(--faint); transition: border-color .2s; }
-a.inline:hover { border-color: var(--fg); }
-
 /* ---------- open source (live from GitHub) ---------- */
 .oss-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .oss-stats span { font: 12px var(--mono); color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
