@@ -176,13 +176,13 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 .tools .chips { margin-top: 14px; }
 
 /* ---------- home: contact ---------- */
-.contact { background: var(--fg); color: var(--card); cursor: pointer; }
+.contact { background: var(--fg); color: var(--card); cursor: pointer; padding: 18px 22px; }
 .contact .label { color: var(--muted); }
-.contact-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-top: 28px; }
-.contact h2 { font-size: 30px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
-.contact .mail { font: 13px var(--mono); opacity: .6; margin-top: 8px; overflow-wrap: anywhere; }
+.contact-row { display: flex; justify-content: space-between; align-items: center; gap: 14px 20px; flex-wrap: wrap; margin-top: 10px; }
+.contact h2 { font-size: 19px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
+.contact .mail { font: 12px var(--mono); opacity: .6; margin-top: 4px; overflow-wrap: anywhere; }
 .elsewhere { display: flex; gap: 8px; flex-wrap: wrap; }
-.elsewhere a { font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(127,127,127,.35); transition: background .25s, color .25s; }
+.elsewhere a { font-size: 12.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(127,127,127,.35); transition: background .25s, color .25s; }
 .elsewhere a:hover { background: var(--card); color: var(--fg); }
 
 /* ---------- sub-page header ---------- */
@@ -210,22 +210,21 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 .oss-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .oss-stats span { font: 12px var(--mono); color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
 .oss-stats b { color: var(--fg); font-weight: 500; }
-.oss-repo { grid-template-columns: 34px 1fr; }
+.oss-repo { display: block; }
+.oss-head { display: grid; grid-template-columns: 34px 1fr auto; gap: 18px; align-items: start; cursor: pointer; list-style: none; }
+.oss-head::-webkit-details-marker { display: none; }
 .oss-repo .logo { margin-top: 2px; }
 .oss-repo h3 a:hover { color: var(--accent); }
 .owner { color: var(--muted); font-weight: 400; }
 
-/* dropdown: the repo description is the toggle, with a small arrow */
-.did { margin-top: 6px; }
-.did summary { display: inline; cursor: pointer; list-style: none; color: var(--muted); font-size: 14.5px; }
-.did summary::-webkit-details-marker { display: none; }
-.did summary:hover, .did[open] summary { color: var(--fg); }
-.chev { display: inline-block; width: 7px; height: 7px; margin-left: 8px; vertical-align: 3px;
-  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg); transition: transform .3s var(--ease); }
-.did[open] .chev { transform: translateY(3px) rotate(225deg); }
-.did-body { padding-top: 12px; }
-.did[open] .did-body { animation: did-in .35s var(--ease); }
+/* expand arrow on the right, same round button as the project arrows */
+.toggle { margin-top: 2px; }
+.chev { display: block; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+.oss-head:hover .toggle { background: var(--fg); color: var(--card); }
+.oss-repo[open] .chev { transform: translateY(2px) rotate(225deg); }
+.oss-repo .did-body { padding: 14px 0 0 52px; }
+.oss-repo[open] .did-body { animation: did-in .35s var(--ease); }
 @keyframes did-in { from { opacity: 0; transform: translateY(-4px); } }
 .did-note { color: var(--fg); font-size: 14.5px; line-height: 1.6; max-width: 560px; }
 .prs { list-style: none; margin-top: 10px; display: grid; }
@@ -297,6 +296,8 @@ footer { margin-top: 26px; display: flex; justify-content: space-between; font: 
   .intro-head { flex-wrap: wrap; }
   .localtime { margin-left: 0; width: 100%; }
   .pitem { grid-template-columns: 1fr auto; }
+  .oss-head { gap: 12px; }
+  .oss-repo .did-body { padding-left: 0; }
   .pnum { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

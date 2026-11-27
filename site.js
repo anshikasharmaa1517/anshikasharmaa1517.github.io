@@ -86,14 +86,16 @@
         '<span>' + (stale ? "saved copy" : "live from GitHub") + '</span>';
       ossEl.innerHTML = repos.map(function (r, i) {
         var note = notes[r.owner + "/" + r.name];
-        return '<div class="pitem oss-repo" style="animation-delay:' + (80 + i * 70) + 'ms">' +
-          '<img class="logo" src="' + r.avatar + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
+        return '<details class="pitem oss-repo" style="animation-delay:' + (80 + i * 70) + 'ms">' +
+          '<summary class="oss-head" aria-label="Show what I did">' +
+          '<img class="logo" src="' + r.avatar + '" alt="" onerror="this.remove()">' +
           '<div class="pbody"><h3><a href="' + r.url + '" target="_blank" rel="noopener"><span class="owner">' + esc(r.owner) + '/</span>' + esc(r.name) + '</a></h3>' +
-          '<details class="did"><summary aria-label="Show what I did">' + (r.desc ? '<span class="did-desc">' + esc(r.desc) + '</span>' : '') + '<i class="chev"></i></summary>' +
+          (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') + '</div>' +
+          '<span class="go toggle"><i class="chev"></i></span></summary>' +
           '<div class="did-body">' + (note ? '<p class="did-note">' + esc(note) + '</p>' : '') +
           '<ul class="prs">' + r.prs.map(function (pr) {
             return '<li><a href="' + pr.url + '" target="_blank" rel="noopener"><span class="pr-title">' + esc(pr.title) + '</span><span class="pr-go">↗</span></a></li>';
-          }).join("") + '</ul></div></details></div></div>';
+          }).join("") + '</ul></div></details>';
       }).join("");
     };
 
