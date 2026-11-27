@@ -154,13 +154,9 @@ a.card:hover .go, a:hover > .go { transform: rotate(45deg); background: var(--fg
 .localtime #time { color: var(--muted); }
 
 /* home: intro across the top · experience (wide) + tools (narrow) · contact */
-[data-page="home"] .grid { grid-auto-rows: auto; }
-@media (min-width: 861px) {
-  [data-page="home"] .intro    { grid-column: 1 / -1; grid-row: 1; }
-  [data-page="home"] .timeline { grid-column: 1 / -1; grid-row: 2; }
-  [data-page="home"] .tools    { grid-column: 1 / -1; grid-row: 3; }
-  [data-page="home"] .contact  { grid-column: 1 / -1; grid-row: 4; }
-}
+/* home is one vertical stack at every screen size, so cards are always the same width */
+[data-page="home"] .grid { grid-template-columns: 1fr !important; grid-auto-rows: auto; }
+[data-page="home"] .grid > .card { grid-column: 1 / -1 !important; grid-row: auto !important; }
 @media (max-width: 600px) { .intro-head { flex-wrap: wrap; } .localtime { margin-left: 0; width: 100%; } }
 .intro h1 .tag { color: var(--muted); font-weight: 300; }
 .intro p { color: var(--muted); max-width: 380px; }
