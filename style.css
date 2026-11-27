@@ -66,12 +66,11 @@ html.theming::view-transition-new(root) { z-index: 2; animation: theme-reveal .7
   backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
   border: 1px solid var(--line); border-radius: 999px;
 }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; padding-right: 6px; }
-.av {
-  width: 30px; height: 30px; border-radius: 50%; flex: none;
-  background: linear-gradient(135deg, var(--accent), #c084fc);
-  display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 600;
-}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; padding: 0 6px; white-space: nowrap; }
+.wave { display: inline-block; font-size: 17px; transform-origin: 70% 70%; }
+.brand:hover .wave { animation: wave 1s ease-in-out; }
+@keyframes wave { 15%, 45% { transform: rotate(14deg); } 30%, 60% { transform: rotate(-8deg); } 75% { transform: rotate(0); } }
+.brand-short { display: none; }
 .tabs { display: flex; gap: 2px; }
 .tab { position: relative; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; color: var(--muted); transition: color .25s; }
 .tab:hover, .tab.active { color: var(--fg); }
@@ -243,7 +242,8 @@ footer { margin-top: 26px; display: flex; justify-content: space-between; font: 
 @media (max-width: 600px) {
   .grid.two { grid-template-columns: 1fr; }
   .head h1 { font-size: 40px; }
-  .brand span:last-child { display: none; }
+  .brand-full { display: none; }
+  .brand-short { display: inline; }
   .tab { padding: 7px 10px; font-size: 13px; }
   .intro-head { flex-wrap: wrap; }
   .localtime { margin-left: 0; width: 100%; }

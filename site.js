@@ -3,7 +3,6 @@
   var S = window.SITE, root = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var initials = S.name.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
 
   var ICON = {
     sun: '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
@@ -15,7 +14,7 @@
   var page = document.body.dataset.page;
   var tabs = [["home", "Home", "index.html"], ["projects", "Projects", "projects.html"], ["updates", "Updates", "updates.html"]];
   html("nav",
-    '<a class="brand" href="index.html"><span class="av">' + initials + '</span><span>' + esc(S.name) + '</span></a>' +
+    '<a class="brand" href="index.html"><span class="wave">👋</span><span class="brand-full">Hey, ' + esc(S.name.split(" ")[0]) + ' this side</span><span class="brand-short">Hey!</span></a>' +
     '<div class="tabs">' + tabs.map(function (t) {
       var on = t[0] === page;
       return '<a class="tab' + (on ? ' active' : '') + '" href="' + t[2] + '"' + (on ? ' aria-current="page"' : '') + '>' + (on ? '<span class="ind"></span>' : '') + t[1] + '</a>';
