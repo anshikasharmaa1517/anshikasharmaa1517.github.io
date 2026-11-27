@@ -1,0 +1,145 @@
+/* Shared behaviour for every page. Content comes from data.js. */
+(function () {
+  var S = window.SITE, root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var initials = S.name.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
+
+  var ICON = {
+    x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+    li: '<svg class="ic-li" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+    yt: '<svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>',
+    sun: '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    moon: '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+  };
+  var html = function (id, s) { var el = $(id); if (el) el.innerHTML = s; return el; };
+
+  /* ---------- nav ---------- */
+  var page = document.body.dataset.page;
+  var tabs = [["home", "Home", "index.html"], ["work", "Work", "work.html"], ["projects", "Projects", "projects.html"], ["updates", "Updates", "updates.html"]];
+  html("nav",
+    '<a class="brand" href="index.html"><span class="av">' + initials + '</span><span>' + esc(S.name) + '</span></a>' +
+    '<div class="tabs">' + tabs.map(function (t) {
+      var on = t[0] === page;
+      return '<a class="tab' + (on ? ' active' : '') + '" href="' + t[2] + '"' + (on ? ' aria-current="page"' : '') + '>' + (on ? '<span class="ind"></span>' : '') + t[1] + '</a>';
+    }).join("") + '</div>' +
+    '<button class="iconbtn" data-theme-toggle aria-label="Toggle theme">' + ICON.sun + ICON.moon + '</button>');
+
+  /* ---------- simple fills ---------- */
+  document.querySelectorAll("[data-name]").forEach(function (el) { el.textContent = S.name; });
+  document.querySelectorAll("[data-initials]").forEach(function (el) { el.textContent = initials; });
+  document.querySelectorAll("[data-s]").forEach(function (el) {
+    var v = el.dataset.s.split(".").reduce(function (o, k) { return o && o[k]; }, S);
+    if (v != null) el.textContent = v;
+  });
+  document.querySelectorAll("[data-link]").forEach(function (el) { el.href = S.links[el.dataset.link]; });
+  var yr = $("yr"); if (yr) yr.textContent = new Date().getFullYear();
+
+  var chips = function (list) { return list.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join(""); };
+  html("tools", chips(S.tools));
+
+  /* ---------- home previews ---------- */
+  var feat = S.projects.filter(function (p) { return p.featured; })[0] || S.projects[0];
+  var fp = $("featured");
+  if (fp) {
+    fp.style.setProperty("--c", feat.color);
+    fp.innerHTML = '<div class="feat-thumb"></div><h3>' + esc(feat.name) + '</h3><p>' + esc(feat.long) + '</p>';
+  }
+
+  html("latestMini",
+    '<a href="updates.html">' + ICON.yt + '<span>' + esc(S.youtube.title) + '</span><time>' + S.youtube.date.replace(/, \d{4}/, "") + '</time></a>' +
+    '<a href="updates.html">' + ICON.x + '<span>' + esc(S.x.text.split("\n")[0]) + '</span><time>' + S.x.date.replace(/, \d{4}/, "") + '</time></a>' +
+    '<a href="updates.html">' + ICON.li + '<span>' + esc(S.linkedin.text) + '</span><time>' + S.linkedin.date.replace(/, \d{4}/, "") + '</time></a>');
+
+  /* ---------- work page ---------- */
+  html("timeline", '<div class="label">Experience</div>' + S.work.map(function (w) {
+    return '<a class="tl" href="' + w.url + '" target="_blank" rel="noopener">' +
+      '<time>' + w.start + ' — ' + w.end + '</time>' +
+      '<div><b>' + esc(w.company) + '</b><div class="role">' + esc(w.role) + '</div></div>' +
+      '<span class="go">↗</span><p>' + esc(w.desc) + '</p></a>';
+  }).join(""));
+  html("edu", S.education.map(function (e) {
+    return '<h3>' + esc(e.school) + '</h3><div class="sub">' + esc(e.degree) + '</div><div class="sub" style="font-family:var(--mono);font-size:12px;margin-top:4px">' + e.start + ' — ' + e.end + '</div>';
+  }).join(""));
+
+  /* ---------- projects page ---------- */
+  html("projectGrid", S.projects.map(function (p) {
+    return '<a class="card proj big" href="' + p.url + '" target="_blank" rel="noopener" style="--c:' + p.color + '">' +
+      '<div class="label top">Project <span class="go">↗</span></div><div class="thumb"></div>' +
+      '<div><h3>' + esc(p.name) + '</h3><p>' + esc(p.long) + '</p><div class="chips">' + chips(p.tags) + '</div></div></a>';
+  }).join(""));
+
+  /* ---------- updates page ---------- */
+  var xc = $("xCard");
+  if (xc) {
+    xc.href = S.x.url;
+    $("xHandle").textContent = "@" + S.x.handle;
+    $("xText").textContent = S.x.text;
+    $("xDate").textContent = S.x.date;
+    $("xStats").innerHTML = "<span>♡ " + S.x.likes + "</span><span>↻ " + S.x.reposts + "</span><span>💬 " + S.x.replies + "</span>";
+  }
+  var lc = $("liCard");
+  if (lc) {
+    lc.href = S.linkedin.url;
+    $("liText").textContent = S.linkedin.text;
+    $("liDate").textContent = S.linkedin.date;
+    $("liStats").textContent = S.linkedin.reactions + " reactions";
+  }
+  var screen = $("ytScreen"), yt = S.youtube;
+  if (screen) {
+    $("ytLink").href = yt.videoId ? "https://www.youtube.com/watch?v=" + yt.videoId : S.links.youtube;
+    if (yt.videoId) {
+      var img = new Image(); img.alt = yt.title;
+      img.src = "https://i.ytimg.com/vi/" + yt.videoId + "/maxresdefault.jpg";
+      img.onerror = function () { img.onerror = null; img.src = "https://i.ytimg.com/vi/" + yt.videoId + "/hqdefault.jpg"; };
+      screen.prepend(img);
+    }
+    var play = function () {
+      var src = yt.videoId ? "https://www.youtube-nocookie.com/embed/" + yt.videoId + "?autoplay=1&rel=0"
+        : yt.channelId ? "https://www.youtube-nocookie.com/embed/videoseries?list=UU" + yt.channelId.slice(2) + "&autoplay=1" : null;
+      if (!src) { window.open(S.links.youtube, "_blank", "noopener"); return; }
+      screen.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube video"></iframe>';
+      screen.onclick = null; screen.style.cursor = "default";
+    };
+    screen.onclick = play;
+    screen.onkeydown = function (e) { if (e.key === "Enter") play(); };
+  }
+
+  /* ---------- behaviours ---------- */
+  document.querySelectorAll(".card").forEach(function (c, i) { c.style.animationDelay = (60 + i * 50) + "ms"; });
+
+  document.addEventListener("pointermove", function (e) {
+    document.querySelectorAll(".card").forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--x", (e.clientX - r.left) + "px");
+      c.style.setProperty("--y", (e.clientY - r.top) + "px");
+    });
+  });
+
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", root.dataset.theme);
+    });
+  });
+
+  var t = $("time");
+  if (t) {
+    var tick = function () { t.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: S.timezone, hour: "2-digit", minute: "2-digit", second: "2-digit" }); };
+    tick(); setInterval(tick, 1000);
+  }
+
+  var contact = $("contact"), mail = $("mail");
+  if (contact) {
+    var idle = S.email + " — click to copy";
+    mail.textContent = idle;
+    var copy = function () {
+      navigator.clipboard.writeText(S.email).then(function () {
+        mail.textContent = "Copied to clipboard ✓";
+        setTimeout(function () { mail.textContent = idle; }, 1500);
+      });
+    };
+    contact.onclick = copy;
+    contact.onkeydown = function (e) { if (e.key === "Enter") copy(); };
+  }
+})();

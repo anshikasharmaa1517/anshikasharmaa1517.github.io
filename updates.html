@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Updates · Your Name</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="updates">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+
+    <header class="head">
+      <div class="kicker">Updates</div>
+      <h1>Lately.</h1>
+      <p>What I've been posting, filming and thinking about recently.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card yt s2 r2">
+        <div class="label">
+          <span class="src"><svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg> Latest video</span>
+          <span data-s="youtube.views"></span>
+        </div>
+        <div class="screen" id="ytScreen" role="button" tabindex="0" aria-label="Play video">
+          <div class="ph"></div><span class="play"></span>
+        </div>
+        <div class="yt-meta">
+          <div><h3 data-s="youtube.title"></h3><p data-s="youtube.date"></p></div>
+          <a id="ytLink" target="_blank" rel="noopener" aria-label="Open on YouTube"><span class="go">↗</span></a>
+        </div>
+      </section>
+
+      <a class="card xpost r2" id="xCard" target="_blank" rel="noopener">
+        <div class="label top">
+          <span class="src"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> Latest post</span>
+          <span class="go">↗</span>
+        </div>
+        <div class="who"><span class="av" data-initials></span><div><b data-name></b><small id="xHandle"></small></div></div>
+        <p class="post-text clamp" id="xText"></p>
+        <div class="post-foot"><span id="xDate"></span><span class="stats" id="xStats"></span></div>
+      </a>
+
+      <a class="card lipost r2" id="liCard" target="_blank" rel="noopener">
+        <div class="label top">
+          <span class="src"><svg class="ic-li" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> On LinkedIn</span>
+          <span class="go">↗</span>
+        </div>
+        <div class="who"><span class="av" data-initials></span><div><b data-name></b><small>LinkedIn</small></div></div>
+        <p class="post-text clamp" id="liText" style="margin-top:0"></p>
+        <div class="post-foot"><span id="liDate"></span><span id="liStats"></span></div>
+      </a>
+
+      <section class="card s2">
+        <div class="label top">Follow along</div>
+        <div class="follow">
+          <a data-link="x" target="_blank" rel="noopener"><span>X / Twitter</span><span>↗</span></a>
+          <a data-link="linkedin" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+          <a data-link="youtube" target="_blank" rel="noopener"><span>YouTube</span><span>↗</span></a>
+        </div>
+      </section>
+
+      <section class="card contact s2" id="contact" role="button" tabindex="0">
+        <div class="label">Contact <span class="go">↗</span></div>
+        <div>
+          <h2>Seen something you like?<br />Say hi.</h2>
+          <div class="mail" id="mail"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer><span>© <span id="yr"></span> <span data-name></span></span><a href="index.html">← Back home</a></footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
