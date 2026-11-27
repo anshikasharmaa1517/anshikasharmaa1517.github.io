@@ -125,7 +125,7 @@
               return { owner: full.split("/")[0], name: full.split("/")[1], url: "https://github.com/" + full,
                 desc: infos[i].description || "", avatar: "https://github.com/" + full.split("/")[0] + ".png?size=80", prs: prs };
             }).sort(function (a, b) { return new Date(b.prs[0].merged) - new Date(a.prs[0].merged); });
-            var data = { total: repos.reduce(function (n, r) { return n + r.prs.length; }, 0), repos: repos };
+            var data = { repos: repos };
             localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data: data }));
             draw(data);
           });

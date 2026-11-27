@@ -8,7 +8,6 @@ window.SITE = {
   email: "anshikasharmaa1517@gmail.com",
   city: "India",
   timezone: "Asia/Kolkata",
-  status: "Open to SDE roles",
 
   links: {
     github: "https://github.com/anshikasharmaa1517",
@@ -43,7 +42,7 @@ window.SITE = {
   ],
 
   // Open Source page: merged PRs to other people's repos are fetched live from GitHub.
-  // summary: what you did there, shown in the "What I did" dropdown (repos without one
+  // summary: what you did there, shown when the repo's row is opened (repos without one
   //          still appear, with just their PR list). exclude: repos to hide.
   opensource: {
     username: "anshikasharmaa1517",
