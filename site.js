@@ -42,14 +42,6 @@
   html("tools", chips(S.tools));
 
   /* ---------- home previews ---------- */
-  var feat = S.projects.filter(function (p) { return p.featured; })[0] || S.projects[0];
-  var fp = $("featured");
-  if (fp) {
-    fp.style.setProperty("--c", feat.color);
-    fp.innerHTML = '<div class="feat-thumb"></div><h3>' + esc(feat.name) + '</h3><p>' + esc(feat.long) + '</p>';
-  }
-
-
   /* ---------- experience (home) ---------- */
   html("timeline", '<div class="label">Experience</div>' + S.work.map(function (w) {
     var inner = '<time>' + w.start + ' — ' + w.end + '</time>' +
@@ -86,48 +78,6 @@
     (oss.length ? '<h2 class="psec">Open-source contributions</h2>' + oss.map(pitem).join("") : ""));
 
   /* ---------- updates page ---------- */
-  var xc = $("xCard"), lc = $("liCard");
-
-  // Real post embeds: paste a post link into data.js (x.postUrl / linkedin.postUrl)
-  var embedCard = function (card, labelHTML, inner) {
-    var sec = document.createElement("section");
-    sec.className = card.className + " embed";
-    sec.innerHTML = '<div class="label top">' + labelHTML + '</div><div class="embed-body">' + inner + '</div>';
-    card.replaceWith(sec);
-    return sec;
-  };
-  var liId = (S.linkedin.postUrl || "").match(/(activity|ugcPost|share)[-:](\d{10,})/);
-
-  if (xc && S.x.postUrl) {
-    embedCard(xc, xc.querySelector(".label .src").outerHTML,
-      '<blockquote class="twitter-tweet" data-dnt="true" data-theme="' + root.dataset.theme + '"><a href="' + esc(S.x.postUrl) + '"></a></blockquote>');
-    var w = document.createElement("script"); w.async = true; w.src = "https://platform.twitter.com/widgets.js";
-    document.body.appendChild(w);
-    xc = null;
-  } else if (xc && !S.x.text) { xc.remove(); xc = null; if (lc) lc.classList.add("s2"); }
-  if (xc) {
-    xc.href = S.x.url;
-    $("xHandle").textContent = "@" + S.x.handle;
-    $("xText").textContent = S.x.text;
-    $("xDate").textContent = S.x.date;
-    $("xStats").innerHTML = "<span>♡ " + S.x.likes + "</span><span>↻ " + S.x.reposts + "</span><span>💬 " + S.x.replies + "</span>";
-  }
-
-  if (lc && liId) {
-    embedCard(lc, lc.querySelector(".label .src").outerHTML,
-      '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:' + (liId[1] === "ugcPost" ? "ugcPost" : liId[1] === "share" ? "share" : "activity") + ':' + liId[2] + '" title="LinkedIn post" loading="lazy" allowfullscreen></iframe>');
-  } else if (lc) {
-    lc.href = S.linkedin.url || S.links.linkedin;
-    if (S.linkedin.text) {
-      $("liText").textContent = S.linkedin.text;
-      $("liDate").textContent = S.linkedin.date;
-      $("liStats").textContent = S.linkedin.reactions + " reactions";
-    } else {
-      $("liText").textContent = "I write about what I'm building, open-source work, and lessons from internships. Come say hi and connect.";
-      $("liDate").textContent = "Connect on LinkedIn →";
-    }
-  }
-
   // YouTube: latest.json is refreshed automatically by a GitHub Action
   var screen = $("ytScreen");
   var renderYT = function () {
@@ -181,7 +131,7 @@
 
   var t = $("time");
   if (t) {
-    var tick = function () { t.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: S.timezone, hour: "2-digit", minute: "2-digit", second: "2-digit" }); };
+    var tick = function () { t.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: S.timezone, hour: "2-digit", minute: "2-digit" }); };
     tick(); setInterval(tick, 1000);
   }
 

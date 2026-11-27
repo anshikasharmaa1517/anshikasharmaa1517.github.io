@@ -147,15 +147,21 @@ a.card:hover .go, a:hover > .go { transform: rotate(45deg); background: var(--fg
 .clock { padding: 20px 22px; }
 .clock .big { font-size: 26px; margin-top: 8px; }
 
-/* home: left column = intro, experience · right column = time, project, tools */
+.intro .pill { margin: 0; }
+[data-page="home"] .intro p { max-width: 680px; }
+[data-page="home"] .tools .label { margin-bottom: 0; }
+.localtime { margin-left: auto; font: 12px var(--mono); color: var(--faint); white-space: nowrap; }
+.localtime #time { color: var(--muted); }
+
+/* home: intro across the top · experience (wide) + tools (narrow) · contact */
+[data-page="home"] .grid { grid-auto-rows: auto; }
 @media (min-width: 861px) {
-  [data-page="home"] .intro    { grid-column: 1 / 3; grid-row: 1; }
-  [data-page="home"] .clock    { grid-column: 3 / 5; grid-row: 1; }
-  [data-page="home"] .timeline { grid-column: 1 / 3; grid-row: 2 / 4; }
-  [data-page="home"] .feature  { grid-column: 3 / 5; grid-row: 2; }
-  [data-page="home"] .tools    { grid-column: 3 / 5; grid-row: 3; }
+  [data-page="home"] .intro    { grid-column: 1 / -1; grid-row: 1; }
+  [data-page="home"] .timeline { grid-column: 1 / -1; grid-row: 2; }
+  [data-page="home"] .tools    { grid-column: 1 / -1; grid-row: 3; }
   [data-page="home"] .contact  { grid-column: 1 / -1; grid-row: 4; }
 }
+@media (max-width: 600px) { .intro-head { flex-wrap: wrap; } .localtime { margin-left: 0; width: 100%; } }
 .intro h1 .tag { color: var(--muted); font-weight: 300; }
 .intro p { color: var(--muted); max-width: 380px; }
 .pill {
@@ -292,11 +298,6 @@ a.card:hover .go, a:hover > .go { transform: rotate(45deg); background: var(--fg
 .pitem:hover .pbody h3 { color: var(--accent); }
 .pitem:hover .go { transform: rotate(45deg); background: var(--fg); color: var(--card); }
 @media (max-width: 600px) { .pitem { grid-template-columns: 1fr auto; } .pnum { display: none; } }
-
-/* real post embeds */
-.embed .embed-body { margin-top: 14px; flex: 1; display: flex; }
-.embed .twitter-tweet { margin: 0 !important; width: 100%; }
-.embed iframe { width: 100%; min-height: 460px; border: 0; border-radius: 12px; background: var(--bg); }
 
 /* feed */
 .who { display: flex; align-items: center; gap: 10px; margin: 18px 0 14px; }

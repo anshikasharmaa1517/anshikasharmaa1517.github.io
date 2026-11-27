@@ -16,7 +16,7 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/anshikasharma1517/",
     youtube: "https://www.youtube.com/@NerdyCrew",
     leetcode: "https://leetcode.com/u/anshika1517/",
-    x: ""   // add your X profile link here to show it on the Updates page
+    x: "https://x.com/anaiii_1517"
   },
 
   work: [
@@ -52,16 +52,7 @@ window.SITE = {
       tags: ["Open source", "TypeScript"] }
   ],
 
-  /* ---------- Latest posts ----------
-     X & LinkedIn: when you post, copy the post's link and paste it into postUrl.
-       The real post then shows on the Updates page. Leave "" to hide X.
-     YouTube: updates by itself (a GitHub Action refreshes latest.json every 3 hours).
-     ------------------------------------ */
-  x: { postUrl: "" },          // e.g. "https://x.com/yourhandle/status/1234567890"
-  linkedin: {
-    postUrl: "",               // e.g. "https://www.linkedin.com/posts/anshikasharma1517_...-activity-7123456789012345678-abcd"
-    url: "https://www.linkedin.com/in/anshikasharma1517/"
-  },
+  /* YouTube updates by itself: a GitHub Action refreshes latest.json every 3 hours */
   youtube: {
     channelId: "UCsStW12Qp8nF1jiJDd6ZZXg",
     // fallback until latest.json loads:
