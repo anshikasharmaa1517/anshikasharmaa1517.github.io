@@ -150,14 +150,19 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 .intro .bio { font-size: 13.5px; color: var(--muted); max-width: 680px; margin-top: 4px; }
 
 /* ---------- home: experience ---------- */
-.tl { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.tl { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
 .timeline .label + .tl { border-top: 0; margin-top: 6px; }
-.tl > div { grid-column: 1; grid-row: 1; }
 .tl b { font-weight: 500; font-size: 17px; letter-spacing: -.01em; }
 .tl .role { color: var(--muted); font-size: 13.5px; }
-.tl time { grid-column: 1; grid-row: 2; font: 11.5px var(--mono); color: var(--faint); padding-top: 2px; }
-.tl .go { grid-column: 2; grid-row: 1 / 3; align-self: center; }
-.tl p { grid-column: 1 / -1; grid-row: 3; color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+.tl time { display: block; font: 11.5px var(--mono); color: var(--faint); padding-top: 2px; }
+.tl p { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+.tl .go { margin-top: 2px; }
+
+/* organisation logos (each site's own icon) */
+.logos { width: 34px; flex: none; margin-top: 2px; }
+.logo { display: block; width: 34px; height: 34px; border-radius: 9px; background: #fff; border: 1px solid var(--line); object-fit: contain; padding: 4px; flex: none; }
+.pbody h3 { display: flex; align-items: center; gap: 10px; }
+.pbody h3 .logo { width: 26px; height: 26px; border-radius: 7px; padding: 3px; }
 
 /* college countdown */
 .college { padding: 20px 24px; }

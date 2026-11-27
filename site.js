@@ -33,14 +33,19 @@
   });
   var yr = $("yr"); if (yr) yr.textContent = new Date().getFullYear();
 
+  // organisation logos come from each site's own icon
+  var logo = function (domain) {
+    return domain ? '<img class="logo" src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128" alt="" loading="lazy" onerror="this.remove()">' : "";
+  };
   var chips = function (list) { return list.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join(""); };
   html("tools", chips(S.tools));
 
   /* ---------- experience (home) ---------- */
   html("timeline", '<div class="label">Experience</div>' + S.work.map(function (w) {
-    var inner = '<time>' + w.start + ' — ' + w.end + '</time>' +
-      '<div><b>' + esc(w.company) + '</b><div class="role">' + esc(w.role) + '</div></div>' +
-      (w.url ? '<span class="go">↗</span>' : '') + '<p>' + esc(w.desc) + '</p>';
+    var inner = '<span class="logos">' + logo(w.logo) + '</span>' +
+      '<div class="tl-body"><b>' + esc(w.company) + '</b><div class="role">' + esc(w.role) + '</div>' +
+      '<time>' + w.start + ' — ' + w.end + '</time><p>' + esc(w.desc) + '</p></div>' +
+      (w.url ? '<span class="go">↗</span>' : '');
     return w.url ? '<a class="tl" href="' + w.url + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="tl">' + inner + '</div>';
   }).join(""));
   html("college", gradHTML());
@@ -64,7 +69,7 @@
   var pitem = function (p, i) {
     return '<a class="pitem" href="' + p.url + '" target="_blank" rel="noopener" style="animation-delay:' + (80 + n++ * 70) + 'ms">' +
       '<span class="pnum">' + String(i + 1).padStart(2, "0") + '</span>' +
-      '<div class="pbody"><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
+      '<div class="pbody"><h3>' + logo(p.logo) + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
       '<div class="chips">' + chips(p.tags) + '</div></div>' +
       '<span class="go">↗</span></a>';
   };
