@@ -14,7 +14,6 @@
   var page = document.body.dataset.page;
   var tabs = [["home", "Home", "index.html"], ["projects", "Projects", "projects.html"], ["opensource", "Open Source", "opensource.html", "OSS"], ["updates", "Updates", "updates.html"]];
   html("nav",
-    '<a class="brand" href="index.html"><span class="wave">👋</span><span class="brand-full">Hey, ' + esc(S.name.split(" ")[0]) + ' this side</span><span class="brand-short">Hey!</span></a>' +
     '<div class="tabs">' + tabs.map(function (t) {
       var on = t[0] === page;
       return '<a class="tab' + (on ? ' active' : '') + '" href="' + t[2] + '"' + (on ? ' aria-current="page"' : '') + '>' + (on ? '<span class="ind"></span>' : '') +
@@ -32,6 +31,7 @@
     var u = S.links[el.dataset.link];
     if (u) el.href = u; else el.remove();
   });
+  html("hello", '<span class="wave">👋</span> Hey, ' + esc(S.name.split(" ")[0]) + ' this side');
   var yr = $("yr"); if (yr) yr.textContent = new Date().getFullYear();
 
   // organisation logos come from each site's own icon
