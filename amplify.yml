@@ -1,0 +1,17 @@
+# AWS Amplify settings: this is a plain HTML/CSS/JS site, so there is nothing to build.
+# Amplify redeploys on every push to main (including the automatic "Update latest video" commits).
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "Static site - no build step"
+  artifacts:
+    baseDirectory: .
+    files:
+      - "**/*"
+  customHeaders:
+    - pattern: "latest.json"
+      headers:
+        - key: Cache-Control
+          value: "no-cache"
