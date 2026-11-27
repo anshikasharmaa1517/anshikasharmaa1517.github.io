@@ -200,8 +200,10 @@
       root.style.setProperty("--cr", radius + "px");
       root.classList.add("theming");
       var t = document.startViewTransition(apply);
+      var done = function () { root.classList.remove("theming"); };
       t.ready.catch(function () {});  // skipped (e.g. tab hidden): theme still changes, just without animation
-      t.finished.catch(function () {}).then(function () { root.classList.remove("theming"); });
+      t.finished.catch(function () {}).then(done);
+      setTimeout(done, 1200);         // safety net in case the browser never finishes the animation
     });
   });
 
@@ -215,10 +217,18 @@
   if (contact) {
     var idle = S.email + " — click to copy";
     mail.textContent = idle;
+    var say = function (msg) { mail.textContent = msg; setTimeout(function () { mail.textContent = idle; }, 1800); };
+    var oldCopy = function () {  // for browsers that block the clipboard API
+      var ta = document.createElement("textarea");
+      ta.value = S.email; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); return ok;
+    };
     var copy = function () {
-      navigator.clipboard.writeText(S.email).then(function () {
-        mail.textContent = "Copied to clipboard ✓";
-        setTimeout(function () { mail.textContent = idle; }, 1500);
+      var p = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(S.email) : Promise.reject();
+      p.then(function () { say("Copied to clipboard ✓"); }, function () {
+        say(oldCopy() ? "Copied to clipboard ✓" : "Couldn't copy — my email is " + S.email);
       });
     };
     contact.onclick = function (e) { if (!e.target.closest("a")) copy(); };
