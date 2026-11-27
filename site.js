@@ -89,8 +89,7 @@
         return '<div class="pitem oss-repo" style="animation-delay:' + (80 + i * 70) + 'ms">' +
           '<img class="logo" src="' + r.avatar + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
           '<div class="pbody"><h3><a href="' + r.url + '" target="_blank" rel="noopener"><span class="owner">' + esc(r.owner) + '/</span>' + esc(r.name) + '</a></h3>' +
-          (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') +
-          '<details class="did"><summary>What I did <span class="did-count">· ' + r.prs.length + ' PR' + (r.prs.length > 1 ? "s" : "") + '</span><i class="chev"></i></summary>' +
+          '<details class="did"><summary aria-label="Show what I did">' + (r.desc ? '<span class="did-desc">' + esc(r.desc) + '</span>' : '') + '<i class="chev"></i></summary>' +
           '<div class="did-body">' + (note ? '<p class="did-note">' + esc(note) + '</p>' : '') +
           '<ul class="prs">' + r.prs.map(function (pr) {
             return '<li><a href="' + pr.url + '" target="_blank" rel="noopener"><span class="pr-title">' + esc(pr.title) + '</span><span class="pr-go">↗</span></a></li>';

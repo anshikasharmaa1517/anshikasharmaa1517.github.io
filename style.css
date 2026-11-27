@@ -215,18 +215,15 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 .oss-repo h3 a:hover { color: var(--accent); }
 .owner { color: var(--muted); font-weight: 400; }
 
-/* "What I did" dropdown */
-.did { margin-top: 12px; }
-.did summary {
-  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; user-select: none;
-  font-size: 13.5px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--card); transition: border-color .2s;
-}
+/* dropdown: the repo description is the toggle, with a small arrow */
+.did { margin-top: 6px; }
+.did summary { display: inline; cursor: pointer; list-style: none; color: var(--muted); font-size: 14.5px; }
 .did summary::-webkit-details-marker { display: none; }
-.did summary:hover { border-color: var(--faint); }
-.did-count { color: var(--faint); font: 12px var(--mono); }
-.chev { width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); margin-left: 2px; }
-.did[open] .chev { transform: translateY(1px) rotate(225deg); }
+.did summary:hover, .did[open] summary { color: var(--fg); }
+.chev { display: inline-block; width: 7px; height: 7px; margin-left: 8px; vertical-align: 3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .3s var(--ease); }
+.did[open] .chev { transform: translateY(3px) rotate(225deg); }
 .did-body { padding-top: 12px; }
 .did[open] .did-body { animation: did-in .35s var(--ease); }
 @keyframes did-in { from { opacity: 0; transform: translateY(-4px); } }
