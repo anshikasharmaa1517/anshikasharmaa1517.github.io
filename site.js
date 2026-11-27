@@ -16,7 +16,7 @@
 
   /* ---------- nav ---------- */
   var page = document.body.dataset.page;
-  var tabs = [["home", "Home", "index.html"], ["work", "Work", "work.html"], ["projects", "Projects", "projects.html"], ["updates", "Updates", "updates.html"]];
+  var tabs = [["home", "Home", "index.html"], ["projects", "Projects", "projects.html"], ["updates", "Updates", "updates.html"]];
   html("nav",
     '<a class="brand" href="index.html"><span class="av">' + initials + '</span><span>' + esc(S.name) + '</span></a>' +
     '<div class="tabs">' + tabs.map(function (t) {
@@ -32,7 +32,10 @@
     var v = el.dataset.s.split(".").reduce(function (o, k) { return o && o[k]; }, S);
     if (v != null) el.textContent = v;
   });
-  document.querySelectorAll("[data-link]").forEach(function (el) { el.href = S.links[el.dataset.link]; });
+  document.querySelectorAll("[data-link]").forEach(function (el) {
+    var u = S.links[el.dataset.link];
+    if (u) el.href = u; else el.remove();
+  });
   var yr = $("yr"); if (yr) yr.textContent = new Date().getFullYear();
 
   var chips = function (list) { return list.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join(""); };
@@ -46,21 +49,26 @@
     fp.innerHTML = '<div class="feat-thumb"></div><h3>' + esc(feat.name) + '</h3><p>' + esc(feat.long) + '</p>';
   }
 
-  html("latestMini",
-    '<a href="updates.html">' + ICON.yt + '<span>' + esc(S.youtube.title) + '</span><time>' + S.youtube.date.replace(/, \d{4}/, "") + '</time></a>' +
-    '<a href="updates.html">' + ICON.x + '<span>' + esc(S.x.text.split("\n")[0]) + '</span><time>' + S.x.date.replace(/, \d{4}/, "") + '</time></a>' +
-    '<a href="updates.html">' + ICON.li + '<span>' + esc(S.linkedin.text) + '</span><time>' + S.linkedin.date.replace(/, \d{4}/, "") + '</time></a>');
 
-  /* ---------- work page ---------- */
+  /* ---------- experience (home) ---------- */
   html("timeline", '<div class="label">Experience</div>' + S.work.map(function (w) {
-    return '<a class="tl" href="' + w.url + '" target="_blank" rel="noopener">' +
-      '<time>' + w.start + ' — ' + w.end + '</time>' +
+    var inner = '<time>' + w.start + ' — ' + w.end + '</time>' +
       '<div><b>' + esc(w.company) + '</b><div class="role">' + esc(w.role) + '</div></div>' +
-      '<span class="go">↗</span><p>' + esc(w.desc) + '</p></a>';
-  }).join(""));
-  html("edu", S.education.map(function (e) {
-    return '<h3>' + esc(e.school) + '</h3><div class="sub">' + esc(e.degree) + '</div><div class="sub" style="font-family:var(--mono);font-size:12px;margin-top:4px">' + e.start + ' — ' + e.end + '</div>';
-  }).join(""));
+      (w.url ? '<span class="go">↗</span>' : '') + '<p>' + esc(w.desc) + '</p>';
+    return w.url ? '<a class="tl" href="' + w.url + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="tl">' + inner + '</div>';
+  }).join("") + gradHTML());
+
+  function gradHTML() {
+    var g = S.graduation; if (!g) return "";
+    var start = new Date(g.start), end = new Date(g.end), now = new Date();
+    var pct = Math.max(0, Math.min(100, (now - start) / (end - start) * 100));
+    var months = Math.max(0, Math.round((end - now) / (1000 * 60 * 60 * 24 * 30.44)));
+    var left = months === 0 ? "College done 🎓" : (months >= 12 && months < 14 ? "1 year"
+      : months >= 14 ? Math.round(months / 12) + " years" : months + " month" + (months > 1 ? "s" : "")) + " left in college";
+    var when = Math.round(pct) + "%";
+    return '<div class="grad"><div class="grad-top"><b>' + left + '</b><span>' + when + '</span></div>' +
+      '<div class="bar"><i style="--p:' + pct.toFixed(1) + '%"></i></div></div>';
+  }
 
   /* ---------- projects page ---------- */
   html("projectGrid", S.projects.map(function (p) {
@@ -70,7 +78,8 @@
   }).join(""));
 
   /* ---------- updates page ---------- */
-  var xc = $("xCard");
+  var xc = $("xCard"), lc = $("liCard");
+  if (xc && !S.x.text) { xc.remove(); xc = null; if (lc) lc.classList.add("s2"); }
   if (xc) {
     xc.href = S.x.url;
     $("xHandle").textContent = "@" + S.x.handle;
@@ -78,12 +87,16 @@
     $("xDate").textContent = S.x.date;
     $("xStats").innerHTML = "<span>♡ " + S.x.likes + "</span><span>↻ " + S.x.reposts + "</span><span>💬 " + S.x.replies + "</span>";
   }
-  var lc = $("liCard");
   if (lc) {
-    lc.href = S.linkedin.url;
-    $("liText").textContent = S.linkedin.text;
-    $("liDate").textContent = S.linkedin.date;
-    $("liStats").textContent = S.linkedin.reactions + " reactions";
+    lc.href = S.linkedin.url || S.links.linkedin;
+    if (S.linkedin.text) {
+      $("liText").textContent = S.linkedin.text;
+      $("liDate").textContent = S.linkedin.date;
+      $("liStats").textContent = S.linkedin.reactions + " reactions";
+    } else {
+      $("liText").textContent = "I write about what I'm building, open-source work, and lessons from internships. Come say hi and connect.";
+      $("liDate").textContent = "Connect on LinkedIn →";
+    }
   }
   var screen = $("ytScreen"), yt = S.youtube;
   if (screen) {
@@ -139,7 +152,7 @@
         setTimeout(function () { mail.textContent = idle; }, 1500);
       });
     };
-    contact.onclick = copy;
+    contact.onclick = function (e) { if (!e.target.closest("a")) copy(); };
     contact.onkeydown = function (e) { if (e.key === "Enter") copy(); };
   }
 })();

@@ -3,72 +3,62 @@
    Every page reads from here, so you only change things once.
    ========================================================= */
 window.SITE = {
-  name: "Your Name",
-  tagline: "builds calm, useful software.",
-  bio: "Engineer working across product, frontend and AI. I like small teams, fast feedback and interfaces that get out of the way.",
-  email: "you@example.com",
-  city: "New Delhi, India",
+  name: "Anshika Sharma",
+  tagline: "builds reliable systems with a touch of AI.",
+  bio: "Software engineer working across backend systems, applied AI and open source. Previously at HackerRank, Google Summer of Code and IIT Kharagpur.",
+  email: "anshikasharmaa1517@gmail.com",
+  city: "India",
   timezone: "Asia/Kolkata",
-  status: "Available for new work",
-  currently: { label: "Building", text: "Project Alpha" },
+  status: "Open to SDE roles",
 
   links: {
-    github: "https://github.com/yourhandle",
-    x: "https://x.com/yourhandle",
-    linkedin: "https://www.linkedin.com/in/yourname",
-    youtube: "https://www.youtube.com/@yourchannel"
+    github: "https://github.com/anshikasharmaa1517",
+    linkedin: "https://www.linkedin.com/in/anshikasharma1517/",
+    youtube: "https://www.youtube.com/@NerdyCrew",
+    leetcode: "https://leetcode.com/u/anshika1517/",
+    x: ""   // add your X profile link here to show it on the Updates page
   },
 
   work: [
-    { company: "Company One", role: "Software Engineer", start: "2025", end: "now", url: "#",
-      desc: "Building the core product end to end — from API design to the interface customers use every day." },
-    { company: "Company Two", role: "Frontend Engineer", start: "2024", end: "2025", url: "#",
-      desc: "Rebuilt the dashboard in React and cut page load time in half." },
-    { company: "Company Three", role: "Engineering Intern", start: "2023", end: "2024", url: "#",
-      desc: "Shipped internal tools used by the ops team and learned how real software gets made." }
+    { company: "HackerRank (YC S11)", role: "Software Development Engineer Intern", start: "Jan 2026", end: "Jun 2026", url: "https://www.hackerrank.com/",
+      desc: "Built a distributed feedback pipeline handling 50K+ events/day with Redis, Redlock and LLM-based classification, cutting issue-detection latency by 70%. Also shipped a Kibana analytics dashboard and an event-driven AWS Lambda support-access system." },
+    { company: "Google Summer of Code · The Honeynet Project", role: "Contributor", start: "May 2025", end: "Sep 2025", url: "https://gist.github.com/anshikasharmaa1517/469367363631be9cf1c7df5e5511aa1d",
+      desc: "Made deployment 80% faster with modular Docker Compose, an interactive CLI and install scripts; improved reliability and security by 40% with persistent logs, rotation and hardened containers." },
+    { company: "IIT Kharagpur", role: "ML Research Intern", start: "May 2024", end: "Sep 2024", url: "",
+      desc: "Built a bilingual NLP system that detects traffic incidents in English, Hindi and Hinglish posts, plus a Transformer NER pipeline with an Indian landmark gazetteer to pinpoint locations." }
   ],
 
-  education: [
-    { school: "Your University", degree: "B.Tech, Computer Science", start: "2021", end: "2025" }
-  ],
+  // Shown as a live "time left" countdown with a progress bar
+  graduation: { start: "2025-08-01", end: "2027-06-30" },
 
-  tools: ["TypeScript", "React", "Next.js", "Node", "Python", "Postgres", "Tailwind", "AWS", "Docker", "Figma"],
+  tools: ["Python", "TypeScript", "Java", "Go", "Ruby", "FastAPI", "Rails", "React", "Next.js", "LangChain", "LangGraph", "PostgreSQL", "Redis", "ELK", "AWS", "Docker"],
 
   projects: [
-    { name: "Project Alpha", color: "#3b82f6", url: "#", featured: true,
-      desc: "One line on what it does.",
-      long: "A longer description: the problem, what you built, and one result worth bragging about (users, stars, revenue).",
-      tags: ["Next.js", "Postgres"] },
-    { name: "Project Beta", color: "#f97316", url: "#",
-      desc: "Another thing you shipped.",
-      long: "What it is, who it's for, and what you learned building it.",
-      tags: ["Python", "LLMs"] },
-    { name: "Project Gamma", color: "#a855f7", url: "#",
-      desc: "Side project or experiment.",
-      long: "A weekend experiment that turned into something people actually use.",
-      tags: ["React", "Canvas"] },
-    { name: "Project Delta", color: "#10b981", url: "#",
-      desc: "Open-source contribution.",
-      long: "A library or tool you maintain or contributed meaningfully to.",
-      tags: ["TypeScript", "OSS"] }
+    { name: "MedScribe", color: "#10b981", url: "https://main.d1ow7vgijuiq1i.amplifyapp.com/", featured: true,
+      desc: "AI clinical prescription assistant.",
+      long: "Hinglish speech-to-text with Sarvam and LLM extraction, verified against a drug formulary by a deterministic resolver, with approved prescriptions sent over WhatsApp.",
+      tags: ["LLMs", "Sarvam", "WhatsApp"] },
+    { name: "Connections", color: "#3b82f6", url: "https://know-your-connection-1.onrender.com/",
+      desc: "Multi-agent personal CRM on FalkorDB.",
+      long: "Planner and scorer AI agents rank your LinkedIn network against a goal using multi-hop graph queries, each with a cited reason. Configurable LLM layer with auto-failover.",
+      tags: ["React", "TypeScript", "FastAPI", "FalkorDB"] },
+    { name: "TraceRoot AI (YC S25)", color: "#a855f7", url: "https://github.com/traceroot-ai/traceroot/pulls/anshikasharmaa1517",
+      desc: "Open-source contributions.",
+      long: "Fixed LLM cost tracking for DeepSeek and Gemini, fixed double-counted LangChain token usage in the SDK, and enabled tracing for Gemini Live sessions.",
+      tags: ["Open source", "Python", "LLM observability"] },
+    { name: "Cal.com", color: "#f97316", url: "https://github.com/calcom/cal.com/pulls?q=is%3Apr+author%3Aanshikasharmaa1517",
+      desc: "Open-source contributions.",
+      long: "Removed 800+ lines of dead SMS workflow strings across 38 locale files and unused env vars, in 4 merged PRs.",
+      tags: ["Open source", "TypeScript"] }
   ],
 
-  /* Latest posts — paste in your newest ones when you post */
-  x: {
-    handle: "yourhandle",
-    url: "https://x.com/yourhandle",
-    text: "Shipped a tiny side project this weekend.\n\nTurns out the hardest part wasn't the code — it was deciding what NOT to build.",
-    date: "Nov 24, 2026", likes: 142, reposts: 18, replies: 23
-  },
-  linkedin: {
-    url: "https://www.linkedin.com/in/yourname",
-    text: "Excited to share that I've joined Company One as a Software Engineer! Grateful to everyone who helped along the way — here's what I learned during the search.",
-    date: "Nov 12, 2026", reactions: 312
-  },
+  /* Latest posts — leave text empty to hide a post */
+  x: { handle: "", url: "", text: "", date: "", likes: 0, reposts: 0, replies: 0 },
+  linkedin: { url: "https://www.linkedin.com/in/anshikasharma1517/", text: "", date: "", reactions: 0 },
   youtube: {
     videoId: "",    // e.g. "dQw4w9WgXcQ" → real thumbnail + inline player
     channelId: "",  // e.g. "UCxxxx…" → with no videoId, plays your newest upload automatically
-    title: "Building a portfolio in one evening",
-    date: "Nov 20, 2026", views: "1.2K views"
+    title: "NERDY CREW — DSA & Advanced Mathematics",
+    date: "YouTube channel", views: "210K+ views"
   }
 };

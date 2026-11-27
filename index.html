@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Your Name</title>
-  <meta name="description" content="Software engineer. Building calm, useful software." />
+  <title>Anshika Sharma</title>
+  <meta name="description" content="Anshika Sharma — software engineer working on backend systems, applied AI and open source." />
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -22,23 +22,13 @@
         <div class="pill"><i class="dot"></i> <span data-s="status"></span></div>
       </section>
 
-      <section class="card clock">
+      <section class="card clock s2">
         <div class="label">Local time</div>
         <div class="big" id="time">--:--:--</div>
         <div class="sub" data-s="city"></div>
       </section>
 
-      <section class="card now">
-        <div class="label">Currently <i class="dot"></i></div>
-        <div class="sub" data-s="currently.label"></div>
-        <h3 data-s="currently.text" style="margin-top:2px"></h3>
-      </section>
-
-      <section class="card preview s2">
-        <div class="label top">Latest from me</div>
-        <div class="mini" id="latestMini"></div>
-        <a class="btn ghost" href="updates.html">See all updates <span>→</span></a>
-      </section>
+      <section class="card timeline s2 r2" id="timeline"></section>
 
       <section class="card preview feature s2 r2" id="featuredCard">
         <div class="label top">Featured project</div>
@@ -46,22 +36,24 @@
         <a class="btn" href="projects.html">All projects <span>→</span></a>
       </section>
 
-      <section class="card contact s2" id="contact" role="button" tabindex="0">
-        <div class="label">Contact <span class="go">↗</span></div>
-        <div>
-          <h2>Have an idea?<br />Let's build it.</h2>
-          <div class="mail" id="mail"></div>
-        </div>
-      </section>
-
-      <a class="card social" data-link="github" target="_blank" rel="noopener">
-        <div class="label">GitHub <span class="go">↗</span></div>
-        <div><h3>Code</h3><p>Experiments &amp; OSS</p></div>
-      </a>
-
-      <section class="card">
+      <section class="card s2">
         <div class="label">Tools</div>
         <div class="chips" id="tools"></div>
+      </section>
+
+      <section class="card contact s4" id="contact" role="button" tabindex="0">
+        <div class="label">Contact <span class="go">↗</span></div>
+        <div class="contact-row">
+          <div>
+            <h2>Have an idea? Let's build it.</h2>
+            <div class="mail" id="mail"></div>
+          </div>
+          <div class="elsewhere">
+            <a data-link="github" target="_blank" rel="noopener">GitHub ↗</a>
+            <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a data-link="leetcode" target="_blank" rel="noopener">LeetCode ↗</a>
+          </div>
+        </div>
       </section>
     </div>
 
