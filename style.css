@@ -207,9 +207,6 @@ a:hover > .go, a:hover .go { transform: rotate(45deg); background: var(--fg); co
 .pitem:hover h3 { color: var(--accent); }
 
 /* ---------- open source (live from GitHub) ---------- */
-.oss-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.oss-stats span { font: 12px var(--mono); color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
-.oss-stats b { color: var(--fg); font-weight: 500; }
 .oss-repo { display: block; }
 .oss-head { display: grid; grid-template-columns: 34px 1fr auto; gap: 18px; align-items: start; cursor: pointer; list-style: none; }
 .oss-head::-webkit-details-marker { display: none; }

@@ -78,12 +78,9 @@
   var ossEl = $("oss");
   if (ossEl) {
     var cfg = S.opensource, KEY = "oss-cache-v2", FRESH = 10 * 60 * 1000;
-    var draw = function (data, stale) {
+    var draw = function (data) {
       var hide = cfg.exclude || [], notes = cfg.summary || {};
       var repos = data.repos.filter(function (r) { return hide.indexOf(r.owner + "/" + r.name) === -1; });
-      var total = repos.reduce(function (n, r) { return n + r.prs.length; }, 0);
-      $("ossStats").innerHTML = '<span><b>' + total + '</b> merged PRs</span><span><b>' + repos.length + '</b> projects</span>' +
-        '<span>' + (stale ? "saved copy" : "live from GitHub") + '</span>';
       ossEl.innerHTML = repos.map(function (r, i) {
         var note = notes[r.owner + "/" + r.name];
         return '<details class="pitem oss-repo" style="animation-delay:' + (80 + i * 70) + 'ms">' +
@@ -101,7 +98,7 @@
 
     var fail = function () {
       var old = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (old) return draw(old.data, true);
+      if (old) return draw(old.data);
       ossEl.innerHTML = '<p class="oss-note">Couldn\'t reach GitHub right now. <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3A' + cfg.username + '" target="_blank" rel="noopener">See my merged PRs on GitHub ↗</a></p>';
     };
 
@@ -130,14 +127,14 @@
             }).sort(function (a, b) { return new Date(b.prs[0].merged) - new Date(a.prs[0].merged); });
             var data = { total: repos.reduce(function (n, r) { return n + r.prs.length; }, 0), repos: repos };
             localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data: data }));
-            draw(data, false);
+            draw(data);
           });
         })
         .catch(fail);
     };
 
     var cached = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (cached && Date.now() - cached.at < FRESH) draw(cached.data, false); else load();
+    if (cached && Date.now() - cached.at < FRESH) draw(cached.data); else load();
   }
 
   /* ---------- updates page ---------- */
