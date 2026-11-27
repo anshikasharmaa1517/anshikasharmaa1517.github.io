@@ -13,13 +13,14 @@
     <nav class="nav" id="nav"></nav>
 
     <div class="grid">
-      <section class="card intro s2 r2">
-        <div class="av" data-initials></div>
-        <div>
-          <h1><span data-name></span><br /><span class="tag" data-s="tagline"></span></h1>
-          <p data-s="bio"></p>
+      <section class="card intro s2">
+        <div class="intro-head">
+          <div class="av" data-initials></div>
+          <h1 data-name></h1>
+          <div class="pill"><i class="dot"></i> <span data-s="status"></span></div>
         </div>
-        <div class="pill"><i class="dot"></i> <span data-s="status"></span></div>
+        <p class="tag" data-s="tagline"></p>
+        <p data-s="bio"></p>
       </section>
 
       <section class="card clock s2">
@@ -30,13 +31,13 @@
 
       <section class="card timeline s2 r2" id="timeline"></section>
 
-      <section class="card preview feature s2 r2" id="featuredCard">
+      <section class="card preview feature s2" id="featuredCard">
         <div class="label top">Featured project</div>
         <div id="featured"></div>
         <a class="btn" href="projects.html">All projects <span>→</span></a>
       </section>
 
-      <section class="card s2">
+      <section class="card tools s2">
         <div class="label">Tools</div>
         <div class="chips" id="tools"></div>
       </section>
