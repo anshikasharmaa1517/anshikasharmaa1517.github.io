@@ -162,6 +162,7 @@ a.card:hover .go, a:hover > .go { transform: rotate(45deg); background: var(--fg
 .clock .big { font-size: 26px; margin-top: 8px; }
 
 .intro .pill { margin: 0; }
+.intro h1.tldr { font: 500 12px var(--mono); letter-spacing: .1em; color: var(--faint); }
 [data-page="home"] .intro p { max-width: 680px; }
 [data-page="home"] .tools .label { margin-bottom: 0; }
 .localtime { margin-left: auto; font: 12px var(--mono); color: var(--faint); white-space: nowrap; }
