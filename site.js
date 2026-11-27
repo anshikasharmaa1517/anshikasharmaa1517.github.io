@@ -71,15 +71,40 @@
   }
 
   /* ---------- projects page ---------- */
-  html("projectGrid", S.projects.map(function (p) {
-    return '<a class="card proj big" href="' + p.url + '" target="_blank" rel="noopener" style="--c:' + p.color + '">' +
-      '<div class="label top">Project <span class="go">↗</span></div><div class="thumb"></div>' +
-      '<div><h3>' + esc(p.name) + '</h3><p>' + esc(p.long) + '</p><div class="chips">' + chips(p.tags) + '</div></div></a>';
-  }).join(""));
+  var n = 0;
+  var pitem = function (p, i) {
+    return '<a class="pitem" href="' + p.url + '" target="_blank" rel="noopener" style="--c:' + p.color + ';animation-delay:' + (80 + n++ * 70) + 'ms">' +
+      '<span class="pnum">' + String(i + 1).padStart(2, "0") + '</span>' +
+      '<div class="pbody"><h3>' + esc(p.name) + '<i class="pdot"></i></h3><p>' + esc(p.long) + '</p>' +
+      '<div class="chips">' + chips(p.tags) + '</div></div>' +
+      '<span class="go">↗</span></a>';
+  };
+  var built = S.projects.filter(function (p) { return p.type !== "oss"; });
+  var oss = S.projects.filter(function (p) { return p.type === "oss"; });
+  html("projectGrid",
+    (built.length ? '<h2 class="psec">Built</h2>' + built.map(pitem).join("") : "") +
+    (oss.length ? '<h2 class="psec">Open-source contributions</h2>' + oss.map(pitem).join("") : ""));
 
   /* ---------- updates page ---------- */
   var xc = $("xCard"), lc = $("liCard");
-  if (xc && !S.x.text) { xc.remove(); xc = null; if (lc) lc.classList.add("s2"); }
+
+  // Real post embeds: paste a post link into data.js (x.postUrl / linkedin.postUrl)
+  var embedCard = function (card, labelHTML, inner) {
+    var sec = document.createElement("section");
+    sec.className = card.className + " embed";
+    sec.innerHTML = '<div class="label top">' + labelHTML + '</div><div class="embed-body">' + inner + '</div>';
+    card.replaceWith(sec);
+    return sec;
+  };
+  var liId = (S.linkedin.postUrl || "").match(/(activity|ugcPost|share)[-:](\d{10,})/);
+
+  if (xc && S.x.postUrl) {
+    embedCard(xc, xc.querySelector(".label .src").outerHTML,
+      '<blockquote class="twitter-tweet" data-dnt="true" data-theme="' + root.dataset.theme + '"><a href="' + esc(S.x.postUrl) + '"></a></blockquote>');
+    var w = document.createElement("script"); w.async = true; w.src = "https://platform.twitter.com/widgets.js";
+    document.body.appendChild(w);
+    xc = null;
+  } else if (xc && !S.x.text) { xc.remove(); xc = null; if (lc) lc.classList.add("s2"); }
   if (xc) {
     xc.href = S.x.url;
     $("xHandle").textContent = "@" + S.x.handle;
@@ -87,7 +112,11 @@
     $("xDate").textContent = S.x.date;
     $("xStats").innerHTML = "<span>♡ " + S.x.likes + "</span><span>↻ " + S.x.reposts + "</span><span>💬 " + S.x.replies + "</span>";
   }
-  if (lc) {
+
+  if (lc && liId) {
+    embedCard(lc, lc.querySelector(".label .src").outerHTML,
+      '<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:' + (liId[1] === "ugcPost" ? "ugcPost" : liId[1] === "share" ? "share" : "activity") + ':' + liId[2] + '" title="LinkedIn post" loading="lazy" allowfullscreen></iframe>');
+  } else if (lc) {
     lc.href = S.linkedin.url || S.links.linkedin;
     if (S.linkedin.text) {
       $("liText").textContent = S.linkedin.text;
@@ -98,16 +127,30 @@
       $("liDate").textContent = "Connect on LinkedIn →";
     }
   }
-  var screen = $("ytScreen"), yt = S.youtube;
-  if (screen) {
+
+  // YouTube: latest.json is refreshed automatically by a GitHub Action
+  var screen = $("ytScreen");
+  var renderYT = function () {
+    var yt = S.youtube;
+    document.querySelectorAll('[data-s^="youtube."]').forEach(function (el) {
+      var v = yt[el.dataset.s.split(".")[1]]; if (v != null) el.textContent = v;
+    });
     $("ytLink").href = yt.videoId ? "https://www.youtube.com/watch?v=" + yt.videoId : S.links.youtube;
+    var old = screen.querySelector("img"); if (old) old.remove();
     if (yt.videoId) {
       var img = new Image(); img.alt = yt.title;
       img.src = "https://i.ytimg.com/vi/" + yt.videoId + "/maxresdefault.jpg";
       img.onerror = function () { img.onerror = null; img.src = "https://i.ytimg.com/vi/" + yt.videoId + "/hqdefault.jpg"; };
       screen.prepend(img);
     }
+  };
+  if (screen) {
+    renderYT();
+    fetch("latest.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.youtube) { Object.assign(S.youtube, d.youtube); renderYT(); } })
+      .catch(function () {});
     var play = function () {
+      var yt = S.youtube;
       var src = yt.videoId ? "https://www.youtube-nocookie.com/embed/" + yt.videoId + "?autoplay=1&rel=0"
         : yt.channelId ? "https://www.youtube-nocookie.com/embed/videoseries?list=UU" + yt.channelId.slice(2) + "&autoplay=1" : null;
       if (!src) { window.open(S.links.youtube, "_blank", "noopener"); return; }

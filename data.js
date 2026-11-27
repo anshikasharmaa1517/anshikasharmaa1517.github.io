@@ -42,23 +42,29 @@ window.SITE = {
       desc: "Multi-agent personal CRM on FalkorDB.",
       long: "Planner and scorer AI agents rank your LinkedIn network against a goal using multi-hop graph queries, each with a cited reason. Configurable LLM layer with auto-failover.",
       tags: ["React", "TypeScript", "FastAPI", "FalkorDB"] },
-    { name: "TraceRoot AI (YC S25)", color: "#a855f7", url: "https://github.com/traceroot-ai/traceroot/pulls/anshikasharmaa1517",
+    { name: "TraceRoot AI (YC S25)", type: "oss", color: "#a855f7", url: "https://github.com/traceroot-ai/traceroot/pulls/anshikasharmaa1517",
       desc: "Open-source contributions.",
       long: "Fixed LLM cost tracking for DeepSeek and Gemini, fixed double-counted LangChain token usage in the SDK, and enabled tracing for Gemini Live sessions.",
       tags: ["Open source", "Python", "LLM observability"] },
-    { name: "Cal.com", color: "#f97316", url: "https://github.com/calcom/cal.com/pulls?q=is%3Apr+author%3Aanshikasharmaa1517",
+    { name: "Cal.com", type: "oss", color: "#f97316", url: "https://github.com/calcom/cal.com/pulls?q=is%3Apr+author%3Aanshikasharmaa1517",
       desc: "Open-source contributions.",
       long: "Removed 800+ lines of dead SMS workflow strings across 38 locale files and unused env vars, in 4 merged PRs.",
       tags: ["Open source", "TypeScript"] }
   ],
 
-  /* Latest posts — leave text empty to hide a post */
-  x: { handle: "", url: "", text: "", date: "", likes: 0, reposts: 0, replies: 0 },
-  linkedin: { url: "https://www.linkedin.com/in/anshikasharma1517/", text: "", date: "", reactions: 0 },
+  /* ---------- Latest posts ----------
+     X & LinkedIn: when you post, copy the post's link and paste it into postUrl.
+       The real post then shows on the Updates page. Leave "" to hide X.
+     YouTube: updates by itself (a GitHub Action refreshes latest.json every 3 hours).
+     ------------------------------------ */
+  x: { postUrl: "" },          // e.g. "https://x.com/yourhandle/status/1234567890"
+  linkedin: {
+    postUrl: "",               // e.g. "https://www.linkedin.com/posts/anshikasharma1517_...-activity-7123456789012345678-abcd"
+    url: "https://www.linkedin.com/in/anshikasharma1517/"
+  },
   youtube: {
-    videoId: "",    // e.g. "dQw4w9WgXcQ" → real thumbnail + inline player
-    channelId: "",  // e.g. "UCxxxx…" → with no videoId, plays your newest upload automatically
-    title: "NERDY CREW — DSA & Advanced Mathematics",
-    date: "YouTube channel", views: "210K+ views"
+    channelId: "UCsStW12Qp8nF1jiJDd6ZZXg",
+    // fallback until latest.json loads:
+    videoId: "", title: "NERDY CREW", date: "YouTube channel", views: "210K+ views"
   }
 };

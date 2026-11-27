@@ -271,6 +271,33 @@ a.card:hover .go, a:hover > .go { transform: rotate(45deg); background: var(--fg
 .proj.big p { margin-top: 4px; }
 .proj .chips { margin-top: 14px; }
 
+/* vertical project list */
+.plist { max-width: 760px; padding: 0 6px; }
+.psec {
+  font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint);
+  padding: 0 0 12px; border-bottom: 1px solid var(--line);
+}
+.psec ~ .psec { margin-top: 52px; }
+.pitem {
+  display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: start;
+  padding: 28px 0; border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(10px); animation: rise .8s var(--ease) forwards;
+}
+.pnum { font: 12px var(--mono); color: var(--faint); padding-top: 5px; }
+.pbody h3 { font-size: 20px; font-weight: 500; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; transition: color .25s; }
+.pdot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.pbody p { color: var(--muted); font-size: 14.5px; margin-top: 6px; max-width: 560px; }
+.pbody .chips { margin-top: 12px; }
+.pitem .go { margin-top: 2px; }
+.pitem:hover .pbody h3 { color: var(--accent); }
+.pitem:hover .go { transform: rotate(45deg); background: var(--fg); color: var(--card); }
+@media (max-width: 600px) { .pitem { grid-template-columns: 1fr auto; } .pnum { display: none; } }
+
+/* real post embeds */
+.embed .embed-body { margin-top: 14px; flex: 1; display: flex; }
+.embed .twitter-tweet { margin: 0 !important; width: 100%; }
+.embed iframe { width: 100%; min-height: 460px; border: 0; border-radius: 12px; background: var(--bg); }
+
 /* feed */
 .who { display: flex; align-items: center; gap: 10px; margin: 18px 0 14px; }
 .who .av { width: 34px; height: 34px; font-size: 12px; }
@@ -294,7 +321,8 @@ a.card:hover .go, a:hover > .go { transform: rotate(45deg); background: var(--fg
 .yt .label svg { width: 16px; height: 16px; }
 .screen { position: relative; border-radius: 14px; overflow: hidden; cursor: pointer; aspect-ratio: 16 / 9; background: var(--bg); flex: 1; }
 .screen img, .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
-.screen img { transition: transform .8s var(--ease), filter .4s; }
+.screen img { z-index: 1; transition: transform .8s var(--ease), filter .4s; }
+.screen .play { z-index: 2; }
 .screen:hover img { transform: scale(1.04); filter: brightness(.85); }
 .screen .ph {
   position: absolute; inset: 0;
