@@ -4,7 +4,7 @@
    ========================================================= */
 window.SITE = {
   name: "Anshika Sharma",
-  tagline: "builds reliable systems with a touch of AI.",
+  tagline: "Building reliable systems with a touch of AI.",
   bio: "Software engineer working across backend systems, applied AI and open source. Previously at HackerRank, Google Summer of Code and IIT Kharagpur.",
   email: "anshikasharmaa1517@gmail.com",
   city: "India",
@@ -28,34 +28,30 @@ window.SITE = {
       desc: "Built a bilingual NLP system that detects traffic incidents in English, Hindi and Hinglish posts, plus a Transformer NER pipeline with an Indian landmark gazetteer to pinpoint locations." }
   ],
 
-  // Shown as a live "time left" countdown with a progress bar
+  // live "months left in college" bar on the home page
   graduation: { start: "2025-08-01", end: "2027-06-30" },
 
   tools: ["Python", "TypeScript", "Java", "Go", "Ruby", "FastAPI", "Rails", "React", "Next.js", "LangChain", "LangGraph", "PostgreSQL", "Redis", "ELK", "AWS", "Docker"],
 
   projects: [
-    { name: "MedScribe", color: "#10b981", url: "https://main.d1ow7vgijuiq1i.amplifyapp.com/", featured: true,
-      desc: "AI clinical prescription assistant.",
-      long: "Hinglish speech-to-text with Sarvam and LLM extraction, verified against a drug formulary by a deterministic resolver, with approved prescriptions sent over WhatsApp.",
+    { name: "MedScribe", url: "https://main.d1ow7vgijuiq1i.amplifyapp.com/",
+      desc: "Hinglish speech-to-text with Sarvam and LLM extraction, verified against a drug formulary by a deterministic resolver, with approved prescriptions sent over WhatsApp.",
       tags: ["LLMs", "Sarvam", "WhatsApp"] },
-    { name: "Connections", color: "#3b82f6", url: "https://know-your-connection-1.onrender.com/",
-      desc: "Multi-agent personal CRM on FalkorDB.",
-      long: "Planner and scorer AI agents rank your LinkedIn network against a goal using multi-hop graph queries, each with a cited reason. Configurable LLM layer with auto-failover.",
+    { name: "Connections", url: "https://know-your-connection-1.onrender.com/",
+      desc: "Planner and scorer AI agents rank your LinkedIn network against a goal using multi-hop graph queries, each with a cited reason. Configurable LLM layer with auto-failover.",
       tags: ["React", "TypeScript", "FastAPI", "FalkorDB"] },
-    { name: "TraceRoot AI (YC S25)", type: "oss", color: "#a855f7", url: "https://github.com/traceroot-ai/traceroot/pulls/anshikasharmaa1517",
-      desc: "Open-source contributions.",
-      long: "Fixed LLM cost tracking for DeepSeek and Gemini, fixed double-counted LangChain token usage in the SDK, and enabled tracing for Gemini Live sessions.",
-      tags: ["Open source", "Python", "LLM observability"] },
-    { name: "Cal.com", type: "oss", color: "#f97316", url: "https://github.com/calcom/cal.com/pulls?q=is%3Apr+author%3Aanshikasharmaa1517",
-      desc: "Open-source contributions.",
-      long: "Removed 800+ lines of dead SMS workflow strings across 38 locale files and unused env vars, in 4 merged PRs.",
-      tags: ["Open source", "TypeScript"] }
+    { name: "TraceRoot AI (YC S25)", type: "oss", url: "https://github.com/traceroot-ai/traceroot/pulls/anshikasharmaa1517",
+      desc: "Fixed LLM cost tracking for DeepSeek and Gemini, fixed double-counted LangChain token usage in the SDK, and enabled tracing for Gemini Live sessions.",
+      tags: ["Python", "LLM observability"] },
+    { name: "Cal.com", type: "oss", url: "https://github.com/calcom/cal.com/pulls?q=is%3Apr+author%3Aanshikasharmaa1517",
+      desc: "Removed 800+ lines of dead SMS workflow strings across 38 locale files and unused env vars, in 4 merged PRs.",
+      tags: ["TypeScript"] }
   ],
 
   /* YouTube updates by itself: a GitHub Action refreshes latest.json every 3 hours */
   youtube: {
     channelId: "UCsStW12Qp8nF1jiJDd6ZZXg",
-    // fallback until latest.json loads:
-    videoId: "", title: "NERDY CREW", date: "YouTube channel", views: "210K+ views"
+    // shown until latest.json loads
+    videoId: "", title: "NERDY CREW", date: "YouTube channel", views: ""
   }
 };

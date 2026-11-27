@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Updates · Anshika Sharma</title>
+  <meta name="description" content="Anshika Sharma's latest YouTube video and where to find her online." />
   <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -12,13 +13,12 @@
     <nav class="nav" id="nav"></nav>
 
     <header class="head">
-      <div class="kicker">Updates</div>
       <h1>Lately.</h1>
-      <p>What I've been posting, filming and thinking about recently.</p>
+      <p>My latest video, and where else to find me online.</p>
     </header>
 
-    <div class="grid">
-      <section class="card yt s2 r2">
+    <div class="grid two">
+      <section class="card yt">
         <div class="label">
           <span class="src"><svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg> Latest video</span>
           <span data-s="youtube.views"></span>
@@ -32,22 +32,14 @@
         </div>
       </section>
 
-      <section class="card s2">
-        <div class="label top">Follow along</div>
+      <section class="card">
+        <div class="label">Follow along</div>
         <div class="follow">
           <a data-link="linkedin" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
           <a data-link="youtube" target="_blank" rel="noopener"><span>YouTube · NERDY CREW</span><span>↗</span></a>
           <a data-link="github" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
           <a data-link="leetcode" target="_blank" rel="noopener"><span>LeetCode</span><span>↗</span></a>
           <a data-link="x" target="_blank" rel="noopener"><span>X / Twitter</span><span>↗</span></a>
-        </div>
-      </section>
-
-      <section class="card contact s2" id="contact" role="button" tabindex="0">
-        <div class="label">Contact <span class="go">↗</span></div>
-        <div>
-          <h2>Seen something you like?<br />Say hi.</h2>
-          <div class="mail" id="mail"></div>
         </div>
       </section>
     </div>
