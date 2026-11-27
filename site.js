@@ -77,22 +77,24 @@
   /* ---------- open source page: merged PRs, live from GitHub ---------- */
   var ossEl = $("oss");
   if (ossEl) {
-    var cfg = S.opensource, KEY = "oss-cache-v1", FRESH = 10 * 60 * 1000;
-    var fmt = function (d) { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
-
+    var cfg = S.opensource, KEY = "oss-cache-v2", FRESH = 10 * 60 * 1000;
     var draw = function (data, stale) {
-      $("ossStats").innerHTML = '<span><b>' + data.total + '</b> merged PRs</span><span><b>' + data.repos.length + '</b> projects</span>' +
+      var hide = cfg.exclude || [], notes = cfg.summary || {};
+      var repos = data.repos.filter(function (r) { return hide.indexOf(r.owner + "/" + r.name) === -1; });
+      var total = repos.reduce(function (n, r) { return n + r.prs.length; }, 0);
+      $("ossStats").innerHTML = '<span><b>' + total + '</b> merged PRs</span><span><b>' + repos.length + '</b> projects</span>' +
         '<span>' + (stale ? "saved copy" : "live from GitHub") + '</span>';
-      ossEl.innerHTML = data.repos.map(function (r, i) {
+      ossEl.innerHTML = repos.map(function (r, i) {
+        var note = notes[r.owner + "/" + r.name];
         return '<div class="pitem oss-repo" style="animation-delay:' + (80 + i * 70) + 'ms">' +
           '<img class="logo" src="' + r.avatar + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
           '<div class="pbody"><h3><a href="' + r.url + '" target="_blank" rel="noopener"><span class="owner">' + esc(r.owner) + '/</span>' + esc(r.name) + '</a></h3>' +
           (r.desc ? '<p>' + esc(r.desc) + '</p>' : '') +
+          '<details class="did"><summary>What I did <span class="did-count">· ' + r.prs.length + ' PR' + (r.prs.length > 1 ? "s" : "") + '</span><i class="chev"></i></summary>' +
+          '<div class="did-body">' + (note ? '<p class="did-note">' + esc(note) + '</p>' : '') +
           '<ul class="prs">' + r.prs.map(function (pr) {
-            return '<li><a href="' + pr.url + '" target="_blank" rel="noopener"><span class="pr-title">' + esc(pr.title) + '</span>' +
-              '<span class="pr-meta">#' + pr.num + ' · ' + fmt(pr.merged) + '</span></a></li>';
-          }).join("") + '</ul></div>' +
-          '<span class="pr-count">' + r.prs.length + ' PR' + (r.prs.length > 1 ? "s" : "") + '</span></div>';
+            return '<li><a href="' + pr.url + '" target="_blank" rel="noopener"><span class="pr-title">' + esc(pr.title) + '</span><span class="pr-go">↗</span></a></li>';
+          }).join("") + '</ul></div></details></div></div>';
       }).join("");
     };
 

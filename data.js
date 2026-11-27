@@ -44,8 +44,17 @@ window.SITE = {
   ],
 
   // Open Source page: merged PRs to other people's repos are fetched live from GitHub.
-  // Add "owner/repo" to exclude to hide a repo.
-  opensource: { username: "anshikasharmaa1517", exclude: [] },
+  // summary: what you did there, shown in the "What I did" dropdown (repos without one
+  //          still appear, with just their PR list). exclude: repos to hide.
+  opensource: {
+    username: "anshikasharmaa1517",
+    exclude: ["Manraj-Mann/bitcoding"],
+    summary: {
+      "honeynet/DICOMHawk": "My Google Summer of Code 2025 project. Made deployment about 80% faster with Docker profiles and an interactive CLI setup, rebuilt logging around file-based storage with automatic rotation, hardened the containers to run as non-root, and added real institution data from OpenStreetMap.",
+      "calcom/cal.diy": "Cleaned up dead code across the app: removed 800+ lines of unused SMS workflow strings from 38 translation files, plus leftover Twilio and support-chat environment variables.",
+      "traceroot-ai/traceroot": "Fixed LLM cost tracking: updated DeepSeek and Gemini pricing, made model-name matching pick the right price row, and added pricing for Gemini Live."
+    }
+  },
 
   /* YouTube updates by itself: a GitHub Action refreshes latest.json every 3 hours */
   youtube: {

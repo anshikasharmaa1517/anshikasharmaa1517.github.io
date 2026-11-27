@@ -213,17 +213,32 @@ a.inline:hover { border-color: var(--fg); }
 .oss-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .oss-stats span { font: 12px var(--mono); color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
 .oss-stats b { color: var(--fg); font-weight: 500; }
-.oss-repo { grid-template-columns: 34px 1fr auto; }
+.oss-repo { grid-template-columns: 34px 1fr; }
 .oss-repo .logo { margin-top: 2px; }
 .oss-repo h3 a:hover { color: var(--accent); }
 .owner { color: var(--muted); font-weight: 400; }
-.pr-count { font: 12px var(--mono); color: var(--faint); padding-top: 6px; white-space: nowrap; }
-.prs { list-style: none; margin-top: 12px; display: grid; gap: 2px; }
-.prs a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px dashed var(--line); font-size: 14px; }
-.prs li:first-child a { border-top: 0; }
+
+/* "What I did" dropdown */
+.did { margin-top: 12px; }
+.did summary {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; user-select: none;
+  font-size: 13.5px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); transition: border-color .2s;
+}
+.did summary::-webkit-details-marker { display: none; }
+.did summary:hover { border-color: var(--faint); }
+.did-count { color: var(--faint); font: 12px var(--mono); }
+.chev { width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); margin-left: 2px; }
+.did[open] .chev { transform: translateY(1px) rotate(225deg); }
+.did-body { padding-top: 12px; }
+.did[open] .did-body { animation: did-in .35s var(--ease); }
+@keyframes did-in { from { opacity: 0; transform: translateY(-4px); } }
+.did-note { color: var(--fg); font-size: 14.5px; line-height: 1.6; max-width: 560px; }
+.prs { list-style: none; margin-top: 10px; display: grid; }
+.prs a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px dashed var(--line); font-size: 13.5px; color: var(--muted); }
 .pr-title { transition: color .2s; overflow-wrap: anywhere; }
 .prs a:hover .pr-title { color: var(--accent); }
-.pr-meta { font: 11.5px var(--mono); color: var(--faint); white-space: nowrap; }
+.pr-go { color: var(--faint); font-size: 12px; }
 .oss-note { color: var(--muted); padding: 28px 0; }
 .oss-note a { color: var(--fg); border-bottom: 1px solid var(--faint); }
 
@@ -289,9 +304,6 @@ footer { margin-top: 26px; display: flex; justify-content: space-between; font: 
   .localtime { margin-left: 0; width: 100%; }
   .pitem { grid-template-columns: 1fr auto; }
   .pnum { display: none; }
-  .oss-repo { grid-template-columns: 34px 1fr; }
-  .pr-count { display: none; }
-  .prs a { flex-direction: column; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .head, .pitem { animation: none; opacity: 1; transform: none; }
