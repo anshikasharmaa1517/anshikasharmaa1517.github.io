@@ -49,8 +49,10 @@
     var start = new Date(g.start), end = new Date(g.end), now = new Date();
     var pct = Math.max(0, Math.min(100, (now - start) / (end - start) * 100));
     var months = Math.max(0, Math.round((end - now) / (1000 * 60 * 60 * 24 * 30.44)));
-    var left = months === 0 ? "College done 🎓" : (months >= 12 && months < 14 ? "1 year"
-      : months >= 14 ? Math.round(months / 12) + " years" : months + " month" + (months > 1 ? "s" : "")) + " left in college";
+    var where = g.college ? " at " + esc(g.college) : " in college";
+    var left = months === 0 ? "Graduated" + (g.college ? " from " + esc(g.college) : "") + " 🎓"
+      : (months >= 12 && months < 14 ? "1 year" : months >= 14 ? Math.round(months / 12) + " years"
+      : months + " month" + (months > 1 ? "s" : "")) + " left" + where;
     var when = Math.round(pct) + "%";
     return '<div class="grad"><div class="grad-top"><b>' + left + '</b><span>' + when + '</span></div>' +
       '<div class="bar"><i style="--p:' + pct.toFixed(1) + '%"></i></div></div>';

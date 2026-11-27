@@ -29,7 +29,7 @@ window.SITE = {
   ],
 
   // live "months left in college" bar on the home page
-  graduation: { start: "2025-08-01", end: "2027-06-30" },
+  graduation: { college: "Manipal University Jaipur", start: "2025-08-01", end: "2027-06-30" },
 
   tools: ["Python", "TypeScript", "Java", "Go", "Ruby", "FastAPI", "Rails", "React", "Next.js", "LangChain", "LangGraph", "PostgreSQL", "Redis", "ELK", "AWS", "Docker"],
 
