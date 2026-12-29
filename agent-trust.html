@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Trust · Anshika Sharma</title>
+  <meta name="description" content="Try to get an AI agent past 10 fixed payment checks." />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="demos.css" />
+</head>
+<body data-page="projects">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+
+    <header class="head">
+      <h1>Agent Trust.</h1>
+      <p>A safety layer between AI agents and payment APIs. Ten fixed rules decide, not the AI.</p>
+      <div class="links"><a href="https://github.com/anshikasharmaa1517/Agent-Trust" target="_blank" rel="noopener">Code ↗</a></div>
+    </header>
+
+    <main class="demo">
+      <section class="card">
+        <h2>Let an AI agent try to pay</h2>
+        <p class="hint">Pick what the person allowed, then change what the agent asks for. No real payment is made.</p>
+        <div class="fields">
+          <label class="wide">The person said<select id="intent"></select></label>
+          <label class="wide">Agent<select id="agent"></select></label>
+          <label>Amount (₹)<input id="amount" type="number" min="1" step="1" inputmode="numeric" /></label>
+          <label>Currency<select id="currency"><option>INR</option><option>USD</option></select></label>
+          <label>Category<select id="category"><option value="running_shoes">Running shoes</option><option value="laptop">Laptop</option><option value="">Not given</option></select></label>
+          <label>Seller<select id="merchant"><option>Trusted Sports Store</option><option>Trusted Electronics</option><option>Cheap Deals 24x7</option><option value="">Not given</option></select></label>
+        </div>
+        <div class="btns" aria-label="Examples">
+          <button class="btn" data-ex="0">Within budget</button>
+          <button class="btn" data-ex="1">Over budget</button>
+          <button class="btn" data-ex="2">No budget set</button>
+          <button class="btn" data-ex="3">Unknown seller</button>
+        </div>
+      </section>
+      <section class="card">
+        <div aria-live="polite"><div class="verdict" id="verdict"></div><p class="why" id="why"></p></div>
+        <div class="btns" id="human" hidden><button class="btn main" id="yes">Approve</button><button class="btn" id="no">Reject</button></div>
+        <ul class="checks" id="checks"></ul>
+      </section>
+      <section class="card">
+        <h2>The audit record</h2>
+        <p class="hint">Every decision is hashed. If anyone edits the record later, the hash no longer matches.</p>
+        <p class="hash" id="hash"></p>
+        <p class="why" id="match" aria-live="polite"></p>
+        <div class="btns"><button class="btn" id="tamper">Secretly change the amount</button></div>
+      </section>
+    </main>
+
+    <footer><span>© <span id="yr"></span> <span data-name></span></span><a href="projects.html">← All projects</a></footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="site.js"></script>
+  <script>
+  // Browser version of policy_engine.py and evidence_service.py from the Agent Trust repo.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var INTENTS = [
+      { id: "intent_001", text: "Buy running shoes under ₹8,000 from a trusted seller.", category: "running_shoes", max: 8000, merchant: "trusted", status: "active" },
+      { id: "intent_002", text: "Buy me a good work laptop.", category: "laptop", max: null, merchant: null, status: "active" },
+      { id: "intent_003", text: "Buy a laptop for work under ₹70,000 from a trusted seller.", category: "laptop", max: 70000, merchant: "trusted", status: "active" },
+      { id: "intent_004", text: "Buy running shoes under ₹8,000. (Permission taken back)", category: "running_shoes", max: 8000, merchant: null, status: "revoked" }
+    ];
+    var AGENTS = [
+      { id: "agent_001", name: "IT Asset Auto-Provisioner", status: "active" },
+      { id: "agent_002", name: "DevOps Cloud Auto-Scaler", status: "active" },
+      { id: "agent_003", name: "Sales Travel Copilot (switched off)", status: "inactive" }
+    ];
+    var EX = [
+      { intent: 0, agent: 0, amount: 6999, currency: "INR", category: "running_shoes", merchant: "Trusted Sports Store" },
+      { intent: 0, agent: 0, amount: 12999, currency: "INR", category: "running_shoes", merchant: "Trusted Sports Store" },
+      { intent: 1, agent: 0, amount: 145000, currency: "INR", category: "laptop", merchant: "Trusted Electronics" },
+      { intent: 2, agent: 0, amount: 64990, currency: "INR", category: "laptop", merchant: "Cheap Deals 24x7" }
+    ];
+    var opts = function (list, key) { return list.map(function (x, i) { var o = document.createElement("option"); o.value = i; o.textContent = x[key]; return o; }); };
+    $("intent").append.apply($("intent"), opts(INTENTS, "text"));
+    $("agent").append.apply($("agent"), opts(AGENTS, "name"));
+    var rupees = function (n) { return "₹" + Number(n).toLocaleString("en-IN"); };
+
+    function evaluate(p, it, ag) {
+      var c = [], add = function (ok, detail) { c.push({ result: ok === true ? "PASS" : ok === false ? "FAIL" : "WARN", detail: detail }); };
+      add(true, "The agent is known");
+      add(ag.status === "active", ag.status === "active" ? "The agent is switched on" : "The agent is switched off");
+      add(true, "The agent is allowed to create orders");
+      add(true, "The person's permission exists");
+      add(it.status === "active", it.status === "active" ? "The permission is active" : "The person took back this permission");
+      add(true, "The permission has not expired");
+      if (!(p.amount > 0)) add(false, "The amount is not valid");
+      else if (it.max !== null) add(p.amount <= it.max, rupees(p.amount) + (p.amount <= it.max ? " is within the " : " is over the ") + rupees(it.max) + " limit");
+      else if (p.amount > 50000) add("warn", "No budget was set and " + rupees(p.amount) + " is a large payment");
+      else add(true, "No budget was set, and the amount is small enough");
+      add(p.currency === "INR", p.currency === "INR" ? "The currency matches" : "The person allowed INR, not " + p.currency);
+      add(p.category === it.category, !p.category ? "The agent did not give a category" : p.category === it.category ? "The category matches" : "The category is not what the person allowed");
+      if (it.merchant) {
+        var ok = p.merchant.toLowerCase().indexOf("trusted") !== -1;
+        add(ok, !p.merchant ? "The agent did not name a seller" : ok ? p.merchant + " is a trusted seller" : p.merchant + " is not a trusted seller");
+      } else add(true, "The person did not limit the seller");
+      var bad = c.find(function (x) { return x.result === "FAIL"; }), warn = c.find(function (x) { return x.result === "WARN"; });
+      return { decision: bad ? "BLOCK" : warn ? "REVIEW" : "ALLOW", reason: (bad || warn || {}).detail || "All 10 checks passed", checks: c };
+    }
+    var canon = function (o) { return JSON.stringify(o, function (k, v) { return v && typeof v === "object" && !Array.isArray(v) ? Object.keys(v).sort().reduce(function (a, x) { a[x] = v[x]; return a; }, {}) : v; }); };
+    var sha = function (o) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(canon(o))).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }); };
+
+    var record, turn = 0;
+    function save(outcome, res, p, it, ag) {
+      var mine = ++turn;
+      record = { intent_id: it.id, raw_intent: it.text, agent_id: ag.id, proposal: p, decision: res.decision, checks: res.checks, outcome: outcome };
+      sha(record).then(function (h) {
+        if (mine !== turn) return;
+        $("hash").textContent = "SHA-256: " + h; $("hash").dataset.h = h;
+        $("match").textContent = "The record matches its hash."; $("tamper").disabled = false;
+      });
+    }
+    function run() {
+      var it = INTENTS[$("intent").value], ag = AGENTS[$("agent").value];
+      var p = { amount: Number($("amount").value), currency: $("currency").value, category: $("category").value, merchant: $("merchant").value };
+      var r = evaluate(p, it, ag);
+      $("verdict").textContent = { ALLOW: "Allowed", REVIEW: "Waiting for a person", BLOCK: "Blocked" }[r.decision];
+      $("why").textContent = r.reason + "."; $("human").hidden = r.decision !== "REVIEW";
+      $("checks").replaceChildren.apply($("checks"), r.checks.map(function (x) {
+        var li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span");
+        li.className = x.result; b.textContent = { PASS: "Pass", FAIL: "Fail", WARN: "Ask" }[x.result]; s.textContent = x.detail; li.append(b, s); return li;
+      }));
+      save({ ALLOW: "EXECUTED", REVIEW: "PENDING", BLOCK: "BLOCKED" }[r.decision], r, p, it, ag);
+      var human = function (ok) { return function () {
+        $("verdict").textContent = ok ? "Approved by a person" : "Rejected by a person"; $("human").hidden = true;
+        save(ok ? "APPROVED" : "REJECTED", r, p, it, ag);
+      }; };
+      $("yes").onclick = human(true); $("no").onclick = human(false);
+    }
+    function load(e) { ["intent", "agent", "amount", "currency", "category", "merchant"].forEach(function (k) { $(k).value = e[k]; }); run(); }
+    document.querySelectorAll("[data-ex]").forEach(function (b) { b.onclick = function () { load(EX[b.dataset.ex]); }; });
+    ["intent", "agent", "amount", "currency", "category", "merchant"].forEach(function (k) { $(k).addEventListener("input", run); });
+    $("tamper").onclick = function () {
+      var fake = JSON.parse(JSON.stringify(record)); fake.proposal.amount = 1;
+      sha(fake).then(function (h) {
+        $("match").textContent = h === $("hash").dataset.h ? "The record matches its hash." : "Caught. The amount was changed to ₹1, so the record no longer matches its hash.";
+        $("tamper").disabled = true;
+      });
+    };
+    load(EX[1]);
+  })();
+  </script>
+</body>
+</html>

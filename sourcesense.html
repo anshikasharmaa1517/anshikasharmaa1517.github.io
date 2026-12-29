@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SourceSense · Anshika Sharma</title>
+  <meta name="description" content="Turn an Elasticsearch mapping into catalog records." />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="demos.css" />
+</head>
+<body data-page="projects">
+  <div class="wrap">
+    <nav class="nav" id="nav"></nav>
+
+    <header class="head">
+      <h1>SourceSense.</h1>
+      <p>An Elasticsearch connector for Atlan that turns indices and fields into catalog records.</p>
+      <div class="links"><a href="https://github.com/anshikasharmaa1517/Connector" target="_blank" rel="noopener">Code ↗</a></div>
+    </header>
+
+    <main class="demo">
+      <section class="card">
+        <h2>Paste an Elasticsearch mapping</h2>
+        <p class="hint">This turns it into the same kind of catalog records the connector sends to Atlan. It runs in your browser, so nothing is uploaded.</p>
+        <div class="fields">
+          <label class="wide">Index name<input id="index" value="orders" autocomplete="off" /></label>
+          <label class="wide">Mapping (JSON)<textarea id="src" spellcheck="false"></textarea></label>
+        </div>
+        <div class="btns"><button class="btn main" id="go">Convert</button><button class="btn" id="reset">Use the example</button></div>
+        <p class="err" id="err" role="alert"></p>
+      </section>
+      <section class="card">
+        <h2>Catalog records</h2>
+        <div class="count" id="count" aria-live="polite"></div>
+        <div class="tablebox" id="table" tabindex="0" role="region" aria-label="Fields found"></div>
+        <details><summary>See the JSON</summary><pre id="json" tabindex="0"></pre></details>
+      </section>
+      <section class="card">
+        <h2>What the full connector does</h2>
+        <p class="hint" style="margin-bottom:0">It connects to a live Elasticsearch cluster, reads its health, indices, mappings and settings, and runs the steps as a Temporal workflow with retries. This page shows only the mapping step.</p>
+      </section>
+    </main>
+
+    <footer><span>© <span id="yr"></span> <span data-name></span></span><a href="projects.html">← All projects</a></footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="site.js"></script>
+  <script>
+  // Browser version of the field extraction and transform steps in app/activities.py.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var EXAMPLE = { mappings: { properties: {
+      order_id: { type: "keyword" }, placed_at: { type: "date" }, total: { type: "double" },
+      customer: { properties: { name: { type: "text", analyzer: "english" }, email: { type: "keyword", index: false } } },
+      items: { type: "nested", properties: { sku: { type: "keyword" }, quantity: { type: "integer" } } }
+    } } };
+    var CONNECTION = "default/elasticsearch/demo";
+
+    function extract(properties, prefix, out) {
+      Object.keys(properties).forEach(function (key) {
+        var c = properties[key]; if (!c || typeof c !== "object") return;
+        var name = prefix ? prefix + "." + key : key;
+        out.push({ name: name, type: c.type || (c.properties ? "object" : "unknown"), analyzer: c.analyzer || "standard", indexed: c.index !== false, stored: c.store === true, nested: c.type === "nested" });
+        if (c.properties && typeof c.properties === "object") extract(c.properties, name, out);
+      });
+      return out;
+    }
+    function find(o) {  // accepts {properties}, {mappings:{...}} or the full GET index/_mapping answer
+      if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+      if (o.properties && typeof o.properties === "object") return o.properties;
+      if (o.mappings) return find(o.mappings);
+      var keys = Object.keys(o);
+      return keys.length === 1 ? find(o[keys[0]]) : null;
+    }
+    function cell(tag, text) { var e = document.createElement(tag); e.textContent = text; return e; }
+    function run() {
+      var index = $("index").value.trim() || "unknown", props = null; $("err").textContent = "";
+      try { props = find(JSON.parse($("src").value)); } catch (e) { $("err").textContent = "That is not valid JSON. Check for a missing comma, quote or bracket."; return; }
+      if (!props) { $("err").textContent = 'No fields found. The mapping needs a "properties" section.'; return; }
+      var fields = extract(props, "", []);
+      var records = [{ typeName: "INDEX", attributes: { name: index, qualifiedName: CONNECTION + "/" + index, connectionQualifiedName: CONNECTION }, status: "ACTIVE" }].concat(fields.map(function (f) {
+        return { typeName: "FIELD", attributes: { name: f.name, qualifiedName: CONNECTION + "/" + index + "/" + f.name, connectionQualifiedName: CONNECTION, fieldName: f.name, fieldType: f.type, analyzer: f.analyzer, indexed: f.indexed, stored: f.stored, nested: f.nested }, customAttributes: { index_name: index, field_count: fields.length }, status: "ACTIVE" };
+      }));
+      $("count").replaceChildren.apply($("count"), [["1", "index"], [fields.length, fields.length === 1 ? "field" : "fields"]].map(function (x) { var d = document.createElement("div"); d.append(cell("strong", x[0]), cell("span", x[1])); return d; }));
+      var t = document.createElement("table"), h = document.createElement("tr");
+      ["Field", "Type", "Searchable", "Nested"].forEach(function (x) { var th = cell("th", x); th.scope = "col"; h.append(th); }); t.append(h);
+      fields.forEach(function (f) { var r = document.createElement("tr"); [f.name, f.type, f.indexed ? "Yes" : "No", f.nested ? "Yes" : "No"].forEach(function (x) { r.append(cell("td", x)); }); t.append(r); });
+      $("table").replaceChildren(t); $("json").textContent = JSON.stringify(records, null, 2);
+    }
+    function example() { $("index").value = "orders"; $("src").value = JSON.stringify(EXAMPLE, null, 2); run(); }
+    $("go").onclick = run; $("reset").onclick = example; $("index").oninput = run; example();
+  })();
+  </script>
+</body>
+</html>
